@@ -10,9 +10,6 @@ export const metadata: Metadata = {
     "Play thousands of free browser games instantly at EraOGames - the ultimate Era of Games. Enjoy classic OG era games, HTML5 puzzle, racing, action & arcade games. No downloads, no installs, pure instant fun!",
   keywords: "EraOGames, OG Era Games, Era of Games, free online games, HTML5 games, play free games, browser games, instant play games, retro games, classic games portal, play games online, free browser games",
   metadataBase: new URL("https://eraogames.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "EraOGames - Play Free Online Games | OG Era Games & Era of Games",
     description:

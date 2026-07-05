@@ -2,6 +2,12 @@ import { Suspense } from "react";
 import PremiumLobby from "@/components/PremiumLobby";
 import { games, categories } from "@/data/games";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 function LobbyLoader() {
   return (
     <div className="text-center py-24 font-sans">

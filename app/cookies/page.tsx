@@ -4,6 +4,9 @@ import { Cookie, Settings, Gamepad2, Sliders, Shield, Home } from "lucide-react"
 export const metadata = {
   title: "Cookies Policy - EraOGames | OG Era Games & Era of Games",
   description: "Read the Cookies Policy for EraOGames. Understand how functional and third-party cookies are used to optimize game loading times.",
+  alternates: {
+    canonical: "/cookies/",
+  },
 };
 
 export default function CookiesPage() {

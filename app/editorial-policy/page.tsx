@@ -4,6 +4,9 @@ import { FileText, Home, Shield, Star, Heart, BookOpen } from "lucide-react";
 export const metadata = {
   title: "Editorial Policy - EraOGames | OG Era Games & Era of Games",
   description: "EraOGames editorial policy. Learn about our content standards, game review process, curation guidelines, and commitment to quality.",
+  alternates: {
+    canonical: "/editorial-policy/",
+  },
 };
 
 export default function EditorialPolicyPage() {

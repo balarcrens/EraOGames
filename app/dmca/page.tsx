@@ -4,6 +4,9 @@ import { Shield, Home, ChevronRight, FileText, Mail, AlertTriangle } from "lucid
 export const metadata = {
   title: "DMCA Policy - EraOGames | OG Era Games & Era of Games",
   description: "EraOGames DMCA compliance policy. Learn how to submit a copyright infringement notice for content hosted on our free online games portal.",
+  alternates: {
+    canonical: "/dmca/",
+  },
 };
 
 export default function DmcaPage() {

@@ -4,6 +4,9 @@ import { FileText, Home, Gamepad2, AlertTriangle, Mail } from "lucide-react";
 export const metadata = {
   title: "Terms of Service - EraOGames | OG Era Games & Era of Games",
   description: "Read the Terms of Service for EraOGames. Learn about our guidelines, rules, and licensing for playing HTML5 games.",
+  alternates: {
+    canonical: "/terms/",
+  },
 };
 
 export default function TermsPage() {

@@ -4,6 +4,9 @@ import { Shield, Home, FileText, Gamepad2, Megaphone, Cookie, Mail, CheckCircle2
 export const metadata = {
   title: "Privacy Policy - EraOGames | OG Era Games & Era of Games",
   description: "Read the Privacy Policy for EraOGames. Understand how we handle data, cookies, and respect user privacy on our free online games portal.",
+  alternates: {
+    canonical: "/privacy/",
+  },
 };
 
 export default function PrivacyPage() {

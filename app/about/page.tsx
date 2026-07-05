@@ -4,6 +4,9 @@ import { Gamepad2, Star, Home } from "lucide-react";
 export const metadata = {
   title: "About Us - EraOGames | OG Era Games & Era of Games",
   description: "Learn about EraOGames — our mission to revive classic browser gaming and provide the best free games portal.",
+  alternates: {
+    canonical: "/about/",
+  },
 };
 
 export default function AboutPage() {

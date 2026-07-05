@@ -4,6 +4,9 @@ import { AlertTriangle, Home, FileText, Shield, ExternalLink } from "lucide-reac
 export const metadata = {
   title: "Disclaimer - EraOGames | OG Era Games & Era of Games",
   description: "EraOGames disclaimer. Important information about third-party content, game providers, affiliate links, and limitation of liability.",
+  alternates: {
+    canonical: "/disclaimer/",
+  },
 };
 
 export default function DisclaimerPage() {

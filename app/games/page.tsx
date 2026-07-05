@@ -6,6 +6,9 @@ import { GamepadIcon } from "@/components/Icons";
 export const metadata = {
   title: "Browse All Games - EraOGames | Era of Games Portal",
   description: "Explore our massive collection of free online games at EraOGames. Find classic OG era games, HTML5 puzzles, action, arcade & drift games instantly.",
+  alternates: {
+    canonical: "/games/",
+  },
 };
 
 function GamesExplorerLoader() {

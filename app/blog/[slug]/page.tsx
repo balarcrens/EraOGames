@@ -13,6 +13,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return {
     title: `${post.title} - EraOGames Blog`,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${post.slug}/`,
+    },
     openGraph: {
       title: `${post.title} - EraOGames Blog`,
       description: post.excerpt,

@@ -64,20 +64,45 @@ function mapCategory(feedCategory, tagsString) {
 }
 
 async function run() {
-  console.log(`Fetching games feed from ${FEED_URL}...`);
+  const pages = [1, 2, 3];
+  let rawGames = [];
+  
+  for (const page of pages) {
+    const url = `https://gamemonetize.com/feed.php?format=0&links=0&page=${page}`;
+    console.log(`Fetching games feed page ${page} from ${url}...`);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+      const pageGames = await res.json();
+      console.log(`Fetched ${pageGames.length} games from page ${page}.`);
+      rawGames = rawGames.concat(pageGames);
+    } catch (err) {
+      console.error(`Error fetching page ${page}:`, err);
+    }
+  }
+
+  console.log(`Total fetched raw games: ${rawGames.length}. De-duplicating and processing...`);
+  
+  // De-duplicate based on id
+  const seenIds = new Set();
+  const uniqueRawGames = [];
+  for (const g of rawGames) {
+    if (!g.id) continue;
+    if (!seenIds.has(g.id)) {
+      seenIds.add(g.id);
+      uniqueRawGames.push(g);
+    }
+  }
   
   try {
-    const res = await fetch(FEED_URL);
-    if (!res.ok) {
-      throw new Error(`HTTP error! status: ${res.status}`);
-    }
-    const rawGames = await res.json();
-    console.log(`Fetched ${rawGames.length} games. Processing...`);
+    console.log(`Processing ${uniqueRawGames.length} unique games...`);
 
     const usedSlugs = new Set();
     const mappedGames = [];
 
-    for (const raw of rawGames) {
+    for (const raw of uniqueRawGames) {
       if (!raw.id || !raw.title || !raw.url) {
         continue;
       }
@@ -125,7 +150,12 @@ async function run() {
     // Sort games by plays descending by default
     mappedGames.sort((a, b) => b.plays - a.plays);
 
+    const jsonOutputFile = path.join(__dirname, '../data/games.json');
+    console.log(`Writing JSON data to ${jsonOutputFile}...`);
+    fs.writeFileSync(jsonOutputFile, JSON.stringify(mappedGames, null, 2), 'utf-8');
+
     const tsContent = `import type { Game } from "@/types";
+import gamesJson from "./games.json";
 
 export const categories = [
   { name: "Action" as const },
@@ -137,10 +167,10 @@ export const categories = [
   { name: "Arcade" as const },
 ];
 
-export const games: Game[] = ${JSON.stringify(mappedGames, null, 2)};
+export const games: Game[] = gamesJson as Game[];
 `;
 
-    console.log(`Writing data to ${OUTPUT_FILE}...`);
+    console.log(`Writing TS wrapper to ${OUTPUT_FILE}...`);
     fs.writeFileSync(OUTPUT_FILE, tsContent, 'utf-8');
     console.log('Done!');
   } catch (err) {

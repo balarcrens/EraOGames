@@ -5,6 +5,9 @@ import { BookOpen, Home, ChevronRight, Calendar, Clock, User } from "lucide-reac
 export const metadata = {
   title: "EraOGames Blog - Gaming Guides, Tips, and Industry Insights",
   description: "Read the latest articles about browser gaming, game guides, tips, industry insights, and more from the EraOGames editorial team.",
+  alternates: {
+    canonical: "/blog/",
+  },
 };
 
 export default function BlogIndexPage() {

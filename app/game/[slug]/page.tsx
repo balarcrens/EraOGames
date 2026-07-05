@@ -3,7 +3,9 @@ import { games } from "@/data/games";
 import GameDetailClient from "./GameDetailClient";
 
 export function generateStaticParams() {
-  return games.map((game) => ({ slug: game.slug }));
+  // Statically generate the top 150 most popular/featured games at build time to keep build times fast,
+  // while remaining games are generated dynamically on-demand.
+  return games.slice(0, 150).map((game) => ({ slug: game.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
@@ -12,6 +14,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return {
     title: `${game.title} - Play Free Online | EraOGames`,
     description: `Play ${game.title} instantly in your browser. ${game.description} Part of the free OG Era Games & classic Era of Games.`,
+    alternates: {
+      canonical: `/game/${game.slug}/`,
+    },
     openGraph: {
       title: `${game.title} - EraOGames`,
       description: game.description,
