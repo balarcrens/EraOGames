@@ -116,16 +116,7 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
     };
   }, []);
 
-  const embedUrlWithReferrer = useMemo(() => {
-    const origin = referrerUrl || (typeof window !== "undefined" ? window.location.origin : "https://eraogames.vercel.app");
-    try {
-      const url = new URL(game.embedUrl);
-      url.searchParams.set("gd_sdk_referrer_url", origin);
-      return url.toString();
-    } catch (_) {
-      return game.embedUrl;
-    }
-  }, [game.embedUrl, referrerUrl]);
+  const embedUrlWithReferrer = game.embedUrl;
 
   // Derive likes and dislikes from plays & rating
   const initialLikes = useMemo(() => {
@@ -573,63 +564,66 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
         </div>
 
         {/* Buttons Controls */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-center">
+        <div className="flex flex-wrap items-center gap-3.5 shrink-0 self-start lg:self-center">
           {/* Reload Game */}
           <button
             onClick={handleReload}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#121824] text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:border-indigo-300 dark:hover:border-indigo-900/50 shadow-sm transition-colors"
+            className="sketch-btn sketch-btn-sm hover:scale-[1.03] active:scale-[0.98] transition-all shadow-md"
             title="Reload Game"
             aria-label="Reload current game cabinet"
           >
             <RotateCcw className="w-3.5 h-3.5 animate-hover-spin" />
-            <span className="hidden sm:inline">Reload</span>
+            <span className="hidden sm:inline">Reload Cabinet</span>
           </button>
 
           {/* Theater Mode */}
           <button
             onClick={() => setIsTheaterMode(!isTheaterMode)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 border rounded-xl text-xs font-bold shadow-sm transition-all ${isTheaterMode
-              ? "bg-indigo-600 border-indigo-600 text-white shadow-indigo-500/20"
-              : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:border-indigo-300 dark:hover:border-indigo-900/50"
-              }`}
+            className={`sketch-btn sketch-btn-sm hover:scale-[1.03] active:scale-[0.98] transition-all shadow-md ${
+              isTheaterMode 
+                ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 border-fuchsia-500/40 shadow-fuchsia-500/20" 
+                : ""
+            }`}
             title="Toggle Theater Mode"
             aria-label="Toggle larger theater mode"
           >
             <Tv className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Theater Mode</span>
+            <span className="hidden sm:inline">Theater View</span>
           </button>
 
           {/* Fullscreen Button */}
           <button
             onClick={handleFullscreen}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#121824] text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-450 hover:border-indigo-300 dark:hover:border-indigo-900/50 shadow-sm transition-colors"
+            className="sketch-btn sketch-btn-sm hover:scale-[1.03] active:scale-[0.98] transition-all shadow-md"
             title="Toggle Fullscreen"
             aria-label="Expand game cabinet to full screen"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            <span>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</span>
+            <span>{isFullscreen ? "Exit View" : "Fullscreen"}</span>
           </button>
 
           {/* Rate Game: Upvote/Downvote */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#121824] shadow-sm">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Rate Game:</span>
+          <div className="flex items-center gap-3 px-3.5 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#121824] shadow-sm">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Rate Cabinet:</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => handleVote("up")}
-                className={`w-8.5 h-8.5 rounded-lg flex items-center justify-center text-xs transition-all ${userVote === "up"
-                  ? "text-emerald-500 shadow-sm"
-                  : "text-slate-400 hover:text-emerald-500 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  }`}
+                className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all ${
+                  userVote === "up"
+                    ? "bg-emerald-500 text-white shadow-md"
+                    : "text-slate-400 dark:text-slate-500 hover:text-emerald-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
                 aria-label="Upvote this game with a thumbs up"
               >
                 <ThumbsUp className="w-4 h-4" />
               </button>
               <button
                 onClick={() => handleVote("down")}
-                className={`w-8.5 h-8.5 rounded-lg flex items-center justify-center text-xs transition-all ${userVote === "down"
-                  ? "text-red-500 shadow-sm"
-                  : "text-slate-400 hover:text-red-500 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  }`}
+                className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all ${
+                  userVote === "down"
+                    ? "bg-red-500 text-white shadow-md"
+                    : "text-slate-400 dark:text-slate-500 hover:text-red-500 hover:bg-slate-100 dark:hover:bg-slate-850"
+                }`}
                 aria-label="Downvote this game with a thumbs down"
               >
                 <ThumbsDown className="w-4 h-4" />
@@ -639,54 +633,148 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
         </div>
       </div>
 
-      {/* Game Screen Container - scaled height/width */}
+      {/* Arcade Cabinet Chassis Wrapper */}
       <div
         ref={containerRef}
-        className={`relative w-full mb-6 md:mb-8 bg-slate-100 dark:bg-[#080b11] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden rounded-3xl transition-colors ${isFullscreen
-          ? "fixed inset-0 z-50 rounded-none w-screen h-screen m-0"
-          : isTheaterMode
-            ? "w-full h-[80vh] max-h-[90vh] md:h-[85vh] lg:h-[90vh]"
-            : "w-full h-[50vh] min-h-[280px] max-h-[400px] sm:h-auto sm:aspect-[16/9] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[600px] xl:min-h-[700px]"
-          }`}
+        className={isFullscreen 
+          ? "fixed inset-0 z-50 rounded-none w-screen h-screen m-0 bg-black flex items-center justify-center"
+          : `arcade-cabinet w-full mb-8 ${isTheaterMode ? "max-w-none" : "max-w-5xl mx-auto"}`}
       >
-        {isLoading && (
-          <div className="absolute inset-0 z-30 bg-white dark:bg-[#080b11] flex flex-col items-center justify-center transition-opacity duration-300">
-            <div className="flex flex-col items-center gap-4 text-center p-4">
-              <div className="relative w-16 h-16 flex items-center justify-center">
-                <div className="absolute inset-0 border-4 border-dashed border-indigo-500 rounded-full animate-spin" />
-                <Gamepad2 className="w-8 h-8 text-indigo-500 animate-pulse" />
+        {/* Bezel */}
+        <div className={isFullscreen ? "w-full h-full relative" : "arcade-bezel w-full"}>
+          
+          {/* Bezel Top Header (Arcade Marquee Panel) - Hidden in fullscreen */}
+          {!isFullscreen && (
+            <div className="flex items-center justify-between px-4 py-2 bg-slate-950 border-b border-slate-800/80 rounded-t-xl mb-3 text-xs tracking-wider select-none">
+              {/* Left speakers mesh + LED */}
+              <div className="flex items-center gap-3">
+                <div className="flex gap-1 items-center opacity-60">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="led-indicator-green" />
+                  <span className="font-mono text-[9px] text-emerald-500 uppercase tracking-widest">WebGL LIVE</span>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className="text-lg font-display font-bold text-slate-800 dark:text-white tracking-wide">
-                  Booting Game Cabinet...
-                </h3>
-                <p className="text-xs text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider">
-                  Loading &quot;{game.title}&quot; safely
-                </p>
+
+              {/* Center brand title marquee */}
+              <div className="font-display font-black text-slate-200 uppercase tracking-[0.2em] flex items-center gap-1.5 text-[10px] sm:text-xs">
+                <Gamepad className="w-3.5 h-3.5 text-violet-500 fill-violet-500/20" />
+                <span>ERA-OG CABINET</span>
+              </div>
+
+              {/* Right LED + speaker */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="led-indicator-red" />
+                  <span className="font-mono text-[9px] text-red-500 uppercase tracking-widest">COIN OK</span>
+                </div>
+                <div className="flex gap-1 items-center opacity-60">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                </div>
               </div>
             </div>
+          )}
+
+          {/* Screen Box (Iframe Container) */}
+          <div className={`relative bg-black overflow-hidden border border-slate-950 shadow-inner ${
+            isFullscreen 
+              ? "w-full h-full"
+              : isTheaterMode
+                ? "w-full h-[75vh] max-h-[85vh] rounded-xl"
+                : "w-full aspect-[16/9] min-h-[280px] max-h-[380px] sm:max-h-[500px] md:min-h-[450px] lg:min-h-[540px] rounded-xl"
+          }`}>
+            
+            {/* Ambient CRT Scanline & Reflection overlays */}
+            <div className="crt-scanlines" />
+            <div className="crt-glass-reflection" />
+
+            {/* Custom loader inside cabinet */}
+            {isLoading && (
+              <div className="absolute inset-0 z-30 bg-[#080b11] flex flex-col items-center justify-center transition-opacity duration-300">
+                <div className="flex flex-col items-center gap-4 text-center p-4">
+                  <div className="relative w-16 h-16 flex items-center justify-center">
+                    <div className="absolute inset-0 border-4 border-dashed border-indigo-500 rounded-full animate-spin" />
+                    <Gamepad className="w-8 h-8 text-indigo-500 animate-pulse" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-display font-bold text-slate-200 tracking-wide uppercase">
+                      Booting Game Cabinet...
+                    </h3>
+                    <p className="text-xs text-slate-550 font-semibold uppercase tracking-wider">
+                      CONNECTING TO STREAM SERVICE
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {isFullscreen && (
+              <button
+                onClick={handleFullscreen}
+                className="absolute top-4 right-4 z-40 bg-slate-950/80 hover:bg-slate-950 text-white p-3.5 rounded-full shadow-2xl transition-transform hover:scale-105"
+                aria-label="Exit fullscreen mode"
+              >
+                <Minimize2 className="w-6 h-6" />
+              </button>
+            )}
+
+            <iframe
+              ref={iframeRef}
+              src={embedUrlWithReferrer}
+              className={`absolute inset-0 w-full h-full bg-[#080b11] transition-transform duration-100 ${iframeSizeOffset ? "scale-[0.999]" : "scale-100"}`}
+              allowFullScreen
+              onLoad={() => setIsLoading(false)}
+              allow="autoplay; fullscreen; pointer-lock"
+              title={game.title}
+            />
           </div>
-        )}
 
-        {isFullscreen && (
-          <button
-            onClick={handleFullscreen}
-            className="absolute top-4 right-4 z-40 bg-slate-950/80 hover:bg-slate-950 text-white p-3.5 rounded-full shadow-2xl transition-transform hover:scale-105"
-            aria-label="Exit fullscreen mode"
-          >
-            <Minimize2 className="w-6 h-6" />
-          </button>
-        )}
+          {/* Bezel Bottom Control Panel (Arcade Deck) - Hidden in fullscreen */}
+          {!isFullscreen && (
+            <div className="flex items-center justify-between mt-3 px-4 py-2.5 bg-slate-950 border-t border-slate-800/80 rounded-b-xl select-none">
+              
+              {/* Left start buttons */}
+              <div className="flex items-center gap-4">
+                <div className="flex flex-col items-center">
+                  <button className="arcade-btn-red" onClick={handleReload} title="Reset Game Board">
+                    <div className="w-2 h-2 rounded-full bg-white/40" />
+                  </button>
+                  <span className="font-mono text-[8px] text-slate-500 mt-1 font-bold">1P START</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <button className="arcade-btn-blue" onClick={() => setIsTheaterMode(!isTheaterMode)} title="Toggle Wide Screen Deck">
+                    <div className="w-2 h-2 rounded-full bg-white/40" />
+                  </button>
+                  <span className="font-mono text-[8px] text-slate-500 mt-1 font-bold">THEATER VIEW</span>
+                </div>
+              </div>
 
-        <iframe
-          ref={iframeRef}
-          src={embedUrlWithReferrer}
-          className={`absolute inset-0 w-full h-full bg-white dark:bg-[#080b11] transition-transform duration-100 ${iframeSizeOffset ? "scale-[0.999]" : "scale-100"}`}
-          allowFullScreen
-          onLoad={() => setIsLoading(false)}
-          allow="autoplay; fullscreen; pointer-lock"
-          title={game.title}
-        />
+              {/* Center status instructions marquee */}
+              <div className="hidden sm:block text-center font-mono text-[9px] text-slate-500 tracking-wider font-semibold">
+                INSERT COIN TO PLAY • REFRESH TO RESET CABINET
+              </div>
+
+              {/* Right coin slots */}
+              <div className="flex items-center gap-3">
+                <div className="arcade-coin-slot">
+                  <span className="font-mono text-[7px] text-slate-600 font-extrabold uppercase tracking-tighter">COIN ENTRY</span>
+                  <div className="w-1.5 h-3.5 bg-amber-500/90 rounded-sm shadow-[0_0_6px_rgba(245,158,11,0.6)] animate-pulse mt-0.5" />
+                </div>
+                <div className="arcade-coin-slot">
+                  <span className="font-mono text-[7px] text-slate-600 font-extrabold uppercase tracking-tighter">25c INSERT</span>
+                  <div className="w-1.5 h-3.5 bg-amber-500/90 rounded-sm shadow-[0_0_6px_rgba(245,158,11,0.6)] animate-pulse mt-0.5" />
+                </div>
+              </div>
+
+            </div>
+          )}
+
+        </div>
       </div>
 
       {/* Dynamic Tab Bar Controller */}
@@ -723,8 +811,7 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
       <div className="w-full transition-opacity duration-300">
         
         {/* Tab 1: Play & Controls (Original visual cabinet info refined) */}
-        {activeTab === "play" && (
-          <div className="animate-fade-in space-y-8">
+        <div className={activeTab === "play" ? "animate-fade-in space-y-8" : "hidden"}>
             <div className="grid md:grid-cols-3 gap-6">
               {/* Left Side: About & Features */}
               <div className="md:col-span-2 space-y-6">
@@ -857,11 +944,9 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
               </div>
             </section>
           </div>
-        )}
 
         {/* Tab 2: Editorial Critic Review (Value add commentary) */}
-        {activeTab === "review" && (
-          <div className="animate-fade-in space-y-6">
+        <div className={activeTab === "review" ? "animate-fade-in space-y-6" : "hidden"}>
             <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium">
               {/* Review Title with Badge */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-6">
@@ -915,11 +1000,9 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
               </div>
             </div>
           </div>
-        )}
 
         {/* Tab 3: Strategy & Walkthrough Guide (Value add strategy) */}
-        {activeTab === "strategy" && (
-          <div className="animate-fade-in space-y-6">
+        <div className={activeTab === "strategy" ? "animate-fade-in space-y-6" : "hidden"}>
             <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium">
               <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-amber-500" />
@@ -997,11 +1080,9 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
               </div>
             </div>
           </div>
-        )}
 
         {/* Tab 4: Technical Specifications Sheet (Metadata database display) */}
-        {activeTab === "specs" && (
-          <div className="animate-fade-in space-y-6">
+        <div className={activeTab === "specs" ? "animate-fade-in space-y-6" : "hidden"}>
             <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium">
               <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-5 border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center gap-2">
                 <Laptop className="w-5 h-5 text-indigo-500" />
@@ -1031,11 +1112,9 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
               </div>
             </div>
           </div>
-        )}
 
         {/* Tab 5: Player Reviews Center (localStorage Interactive Center) */}
-        {activeTab === "reviews" && (
-          <div className="animate-fade-in space-y-6">
+        <div className={activeTab === "reviews" ? "animate-fade-in space-y-6" : "hidden"}>
             <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium">
               <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-violet-500" />
@@ -1129,7 +1208,6 @@ export default function GameDetailClient({ game, related, suggested = [] }: Game
               </div>
             </div>
           </div>
-        )}
       </div>
 
       {/* ── More Games in this Category ── */}

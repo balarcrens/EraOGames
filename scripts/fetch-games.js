@@ -145,14 +145,59 @@ async function run() {
       mappedGames.push(mapped);
     }
 
-    console.log(`Successfully mapped ${mappedGames.length} games.`);
-    
+    console.log(`Successfully mapped ${mappedGames.length} games. Starting validation check on the newest games...`);
+
+    // Helper function to validate embed URLs
+    async function validateEmbedUrl(url) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(url, { method: 'GET', signal: controller.signal });
+        clearTimeout(timeoutId);
+        return res.status === 200;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Validate the newest 250 games in parallel batches (most likely to contain draft or broken entries)
+    async function validateGamesList(gamesToValidate) {
+      console.log(`Validating ${gamesToValidate.length} newest game URLs in parallel...`);
+      const validated = [];
+      const batchSize = 30;
+      for (let i = 0; i < gamesToValidate.length; i += batchSize) {
+        const batch = gamesToValidate.slice(i, i + batchSize);
+        const results = await Promise.all(batch.map(async (g) => {
+          const ok = await validateEmbedUrl(g.embedUrl);
+          if (!ok) {
+            console.log(`❌ Removing non-working game: "${g.title}" (ID: ${g.id}) | URL: ${g.embedUrl}`);
+          }
+          return { game: g, ok };
+        }));
+        results.forEach(r => {
+          if (r.ok) validated.push(r.game);
+        });
+      }
+      return validated;
+    }
+
+    // Sort chronologically to get the newest games first
+    mappedGames.sort((a, b) => parseInt(b.id) - parseInt(a.id));
+
+    const newestGames = mappedGames.slice(0, 250);
+    const olderGames = mappedGames.slice(250);
+
+    const validatedNewest = await validateGamesList(newestGames);
+    const finalGames = validatedNewest.concat(olderGames);
+
+    console.log(`Successfully mapped and validated ${finalGames.length} games (${mappedGames.length - finalGames.length} failed validation).`);
+
     // Sort games by plays descending by default
-    mappedGames.sort((a, b) => b.plays - a.plays);
+    finalGames.sort((a, b) => b.plays - a.plays);
 
     const jsonOutputFile = path.join(__dirname, '../data/games.json');
     console.log(`Writing JSON data to ${jsonOutputFile}...`);
-    fs.writeFileSync(jsonOutputFile, JSON.stringify(mappedGames, null, 2), 'utf-8');
+    fs.writeFileSync(jsonOutputFile, JSON.stringify(finalGames, null, 2), 'utf-8');
 
     const tsContent = `import type { Game } from "@/types";
 import gamesJson from "./games.json";

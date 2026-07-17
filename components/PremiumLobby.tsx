@@ -396,7 +396,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             <div className="flex justify-center mt-10">
               <button
                 onClick={() => setVisiblePopularCount((prev) => prev + 12)}
-                className="px-8 py-3 bg-slate-100 dark:bg-slate-900/60 hover:bg-slate-200 dark:hover:bg-slate-900 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 text-slate-900 dark:text-white rounded-xl font-sans font-bold text-xs tracking-wider transition-all hover:scale-105 uppercase"
+                className="sketch-btn hover:scale-105 active:scale-95 transition-all shadow-lg"
               >
                 Load More Games
               </button>
@@ -583,7 +583,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
           <div className="text-center mt-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-900/60 hover:bg-slate-200 dark:hover:bg-slate-900 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 text-slate-900 dark:text-white rounded-xl font-sans font-bold text-xs tracking-wider transition-all hover:scale-105 uppercase"
+              className="sketch-btn hover:scale-105 active:scale-95 transition-all shadow-lg inline-flex items-center gap-2"
             >
               View All Articles
             </Link>

@@ -232,6 +232,71 @@
     content: '';
     @apply absolute bottom-0 left-0 right-0 h-[2px] bg-violet-500 rounded;
   }
+
+  /* Retro Arcade Cabinet styling */
+  .arcade-cabinet {
+    @apply border-4 border-slate-950 bg-slate-900 shadow-2xl relative overflow-hidden rounded-3xl;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(139, 92, 246, 0.15);
+  }
+
+  .arcade-bezel {
+    @apply bg-[#0c0f17] p-3 sm:p-5 rounded-2xl border border-slate-800 flex flex-col;
+    background-image: radial-gradient(circle at center, #161c2d 0%, #0c0f17 100%);
+  }
+
+  .speaker-mesh {
+    background-image: radial-gradient(circle, #2d3748 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.35;
+  }
+
+  .led-indicator-red {
+    @apply w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] animate-pulse;
+  }
+
+  .led-indicator-green {
+    @apply w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-pulse;
+  }
+
+  .arcade-btn-red {
+    @apply w-7 h-7 rounded-full bg-gradient-to-b from-red-400 to-red-600 border border-red-700 shadow-md flex items-center justify-center cursor-pointer transition-all active:scale-90 hover:brightness-110;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.3);
+  }
+
+  .arcade-btn-blue {
+    @apply w-7 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-cyan-600 border border-cyan-700 shadow-md flex items-center justify-center cursor-pointer transition-all active:scale-90 hover:brightness-110;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.3);
+  }
+
+  .arcade-coin-slot {
+    @apply flex flex-col items-center justify-center w-14 h-9 bg-slate-950 border border-slate-800 rounded-md px-1.5 py-0.5 shadow-inner;
+  }
+
+  .crt-scanlines {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.15) 50%
+    );
+    background-size: 100% 3px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.12;
+  }
+
+  .crt-glass-reflection {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg, 
+      rgba(255, 255, 255, 0.08) 0%, 
+      rgba(255, 255, 255, 0) 50%, 
+      rgba(255, 255, 255, 0) 100%
+    );
+    z-index: 11;
+    pointer-events: none;
+  }
 }
 
 @layer utilities {
