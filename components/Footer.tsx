@@ -90,19 +90,23 @@ export default function Footer() {
               {/* Column 3: Company Support (Takes 2 cols on lg) */}
             <div className="animate-fade-in-up animate-delay-200 lg:col-span-2 text-left">
               <h3 className="text-sm font-sans font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-                Company
+                Company & Trust
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5 text-xs">
                 {[
-                  { label: "About", href: "/about" },
+                  { label: "About Us", href: "/about" },
                   { label: "Contact", href: "/contact" },
-                  { label: "Blog", href: "/blog" },
+                  { label: "How We Review", href: "/how-we-review-games" },
+                  { label: "Content Policy", href: "/content-policy" },
                   { label: "Editorial Policy", href: "/editorial-policy" },
+                  { label: "FAQ Center", href: "/faq" },
+                  { label: "Support Portal", href: "/support" },
+                  { label: "Gaming Blog", href: "/blog" },
                 ].map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 font-medium"
+                      className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 font-medium"
                     >
                       {link.label}
                     </Link>
@@ -116,8 +120,8 @@ export default function Footer() {
               <h3 className="text-sm font-sans font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
                 Newsletter
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
-                Get notified about new game releases!
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4 font-medium">
+                Get notified about new WebGL game releases and strategy guides!
               </p>
 
               <form onSubmit={handleSubscribe} className="flex gap-2 items-stretch">
@@ -145,15 +149,16 @@ export default function Footer() {
         <div className="animate-fade-in animate-delay-400 border-t border-slate-200 dark:border-slate-900/80 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-400 dark:text-slate-500">
-              &copy; {new Date().getFullYear()} EraOGames. All rights reserved.
+              &copy; {new Date().getFullYear()} EraOGames. All rights reserved. Instant Browser Gaming Platform.
             </p>
-            <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-2">
-              <Link href="/privacy" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</Link>
-              <Link href="/cookies" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Cookies Policy</Link>
-              <Link href="/dmca" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">DMCA</Link>
-              <Link href="/disclaimer" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Disclaimer</Link>
-              <Link href="/editorial-policy" className="text-xs text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Editorial Policy</Link>
+            <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
+              <Link href="/privacy" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</Link>
+              <Link href="/cookies" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Cookies Policy</Link>
+              <Link href="/dmca" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">DMCA</Link>
+              <Link href="/disclaimer" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Disclaimer</Link>
+              <Link href="/content-policy" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Content Policy</Link>
+              <Link href="/how-we-review-games" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Review Policy</Link>
             </div>
           </div>
         </div>

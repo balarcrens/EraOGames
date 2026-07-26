@@ -208,10 +208,10 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
 
   // Default Variant: Standard Overlay (Home page shelf standard / fallback style)
   return (
-    <div className="w-full h-full relative">
+    <div className="w-full h-full relative overflow-hidden rounded-xl md:rounded-2xl">
       <Link
         href={`/game/${game.slug}`}
-        className={`w-full h-full block group relative overflow-hidden rounded-xl md:rounded-2xl bg-white dark:bg-[#0C0F17] shadow-premium border border-slate-200 dark:border-slate-900/60 transition-all duration-500 ease-out hover:scale-[1.03] hover:-translate-y-1.5 ${getHoverBorderClass()}`}
+        className={`w-full h-full block group relative overflow-hidden bg-white dark:bg-[#0C0F17] shadow-premium border border-slate-200 dark:border-slate-900/60 transition-all duration-500 ease-out hover:scale-[1.03] hover:-translate-y-1.5 ${getHoverBorderClass()}`}
         aria-label={`Play free game: ${game.title}`}
       >
         <div className="absolute inset-0 w-full h-full">
@@ -233,20 +233,20 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
         </div>
 
         {/* Category Badge */}
-        <div className="absolute top-3 left-3 pointer-events-none">
+        <div className="absolute top-3 left-3 pointer-events-none z-10">
           <span className="inline-flex items-center px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider bg-black/60 text-slate-200 border border-slate-800 rounded backdrop-blur-sm leading-none">
             {game.category}
           </span>
         </div>
 
         {/* Likes Match Rating */}
-        <div className="absolute top-3 right-3 flex items-center gap-0.5 px-2 py-0.5 bg-emerald-500 text-white text-[8px] font-bold rounded tracking-wide pointer-events-none shadow-sm">
+        <div className="absolute top-3 right-3 flex items-center gap-0.5 px-2 py-0.5 bg-emerald-500 text-white text-[8px] font-bold rounded tracking-wide pointer-events-none shadow-sm z-10">
           <ThumbsUp className="w-2.5 h-2.5 fill-current shrink-0" />
           <span>{Math.round((game.rating / 5) * 100)}%</span>
         </div>
 
         {/* Bottom text */}
-        <div className="absolute bottom-0 left-0 right-0 px-3.5 pb-3.5 pt-6 pointer-events-none">
+        <div className="absolute bottom-0 left-0 right-0 px-3.5 pb-3.5 pt-6 pointer-events-none z-10">
           <h3 className="font-sans font-bold leading-tight line-clamp-1 text-white text-xs sm:text-sm tracking-wide">
             {game.title}
           </h3>

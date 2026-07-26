@@ -17,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dmca",
     "/disclaimer",
     "/editorial-policy",
+    "/how-we-review-games",
+    "/content-policy",
+    "/faq",
+    "/support",
     "/blog",
     "/category/all",
   ].map((route) => ({
@@ -31,15 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/category/${cat.name.toLowerCase()}/`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-
-  // Individual game detail pages
-  const gameRoutes = games.map((game) => ({
-    url: `${baseUrl}/game/${game.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.6,
+    priority: 0.8,
   }));
 
   // Blog posts
@@ -50,5 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...routes, ...categoryRoutes, ...gameRoutes, ...blogRoutes];
+  // Individual game detail pages (Limit top games for sitemap chunk efficiency)
+  const gameRoutes = games.slice(0, 1000).map((game) => ({
+    url: `${baseUrl}/game/${game.slug}/`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
+
+  return [...routes, ...categoryRoutes, ...blogRoutes, ...gameRoutes];
 }

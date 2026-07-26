@@ -17,6 +17,10 @@ const navLinks = [
 const trustLinks = [
   { label: "About", href: "/about", icon: Compass },
   { label: "Contact", href: "/contact", icon: Globe },
+  { label: "How We Review Games", href: "/how-we-review-games", icon: Shield },
+  { label: "Content Policy", href: "/content-policy", icon: Shield },
+  { label: "FAQ Center", href: "/faq", icon: Compass },
+  { label: "Support Portal", href: "/support", icon: Globe },
   { label: "Privacy Policy", href: "/privacy", icon: Shield },
   { label: "Terms of Service", href: "/terms", icon: Shield },
   { label: "Cookies Policy", href: "/cookies", icon: Shield },

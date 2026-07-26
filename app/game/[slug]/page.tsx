@@ -1,26 +1,37 @@
 import { notFound } from "next/navigation";
 import { games } from "@/data/games";
+import { generateRichGameContent, sanitizeText } from "@/data/gameContentGenerator";
 import GameDetailClient from "./GameDetailClient";
 
 export function generateStaticParams() {
-  // Statically generate the top 150 most popular/featured games at build time to keep build times fast,
-  // while remaining games are generated dynamically on-demand.
-  return games.slice(0, 150).map((game) => ({ slug: game.slug }));
+  // Generate top 200 games at build time
+  return games.slice(0, 200).map((game) => ({ slug: game.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const game = games.find((g) => g.slug === params.slug);
   if (!game) return { title: "Game Not Found - EraOGames" };
+
+  const content = generateRichGameContent(game);
+  const metaDesc = `${game.title} - Play free online in your browser. ${content.overview[0]} 100% free instant WebGL play on EraOGames.`;
+
   return {
-    title: `${game.title} - Play Free Online | EraOGames`,
-    description: `Play ${game.title} instantly in your browser. ${game.description} Part of the free OG Era Games & classic Era of Games.`,
+    title: `${game.title} - Play Free Online Game | EraOGames`,
+    description: metaDesc.slice(0, 160),
     alternates: {
       canonical: `/game/${game.slug}/`,
     },
     openGraph: {
-      title: `${game.title} - EraOGames`,
-      description: game.description,
+      title: `${game.title} - Free Online Browser Game | EraOGames`,
+      description: metaDesc.slice(0, 160),
       images: [{ url: game.thumbnail }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${game.title} - EraOGames`,
+      description: metaDesc.slice(0, 160),
+      images: [game.thumbnail],
     },
   };
 }
@@ -29,19 +40,25 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
   const game = games.find((g) => g.slug === params.slug);
   if (!game) notFound();
 
-  const related = games.filter((g) => g.category === game.category && g.id !== game.id).slice(0, 24);
-  const suggested = games.filter((g) => g.category !== game.category && g.id !== game.id).slice(0, 24);
+  const richContent = generateRichGameContent(game);
 
-  // Schema for VideoGame / SoftwareApplication
+  const related = games.filter((g) => g.category === game.category && g.id !== game.id).slice(0, 18);
+  const suggested = games.filter((g) => g.category !== game.category && g.id !== game.id).slice(0, 18);
+
+  // SoftwareApplication / VideoGame Schema
   const gameSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": game.title,
-    "description": game.description,
+    "description": richContent.overview[0],
     "image": game.thumbnail,
     "operatingSystem": "Any browser (Windows, macOS, Linux, iOS, Android)",
     "applicationCategory": "GameApplication",
     "genre": game.category,
+    "author": {
+      "@type": "Organization",
+      "name": richContent.developer,
+    },
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": game.rating.toString(),
@@ -57,7 +74,21 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
     },
   };
 
-  // Schema for Breadcrumbs
+  // FAQ Schema
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": richContent.faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a,
+      },
+    })),
+  };
+
+  // Breadcrumb Schema
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -97,9 +128,13 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <GameDetailClient game={game} related={related} suggested={suggested} />
+      <GameDetailClient game={game} richContent={richContent} related={related} suggested={suggested} />
     </>
   );
 }
