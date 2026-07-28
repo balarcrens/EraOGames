@@ -4,8 +4,8 @@ import { generateRichGameContent, sanitizeText } from "@/data/gameContentGenerat
 import GameDetailClient from "./GameDetailClient";
 
 export function generateStaticParams() {
-  // Generate top 200 games at build time
-  return games.slice(0, 200).map((game) => ({ slug: game.slug }));
+  // Generate static params for all available games
+  return games.map((game) => ({ slug: game.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {

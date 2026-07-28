@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { games } from "@/data/games";
 import { Play, ArrowRight, Gamepad2 } from "lucide-react";
@@ -9,6 +10,51 @@ export default function HeroSection() {
   const game1 = games.find((g) => g.slug === "street-mayhem-driver") || games[0]!;
   const game2 = games.find((g) => g.slug === "off-the-hook-ring-puzzle") || games[1]!;
   const game3 = games.find((g) => g.slug === "momentum") || games[3]!;
+
+  const typewriterWords = useMemo(
+    () => [
+      "Free Online Games",
+      "No-Download Titles",
+      "Action & Puzzle Games",
+      "Instant 60 FPS WebGL",
+      "Classic Arcade Games",
+    ],
+    []
+  );
+
+  const [wordIndex, setWordIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = typewriterWords[wordIndex]!;
+    let timer: NodeJS.Timeout;
+
+    if (!isDeleting && charIndex < currentWord.length) {
+      // Typing next character
+      timer = setTimeout(() => {
+        setCharIndex((prev) => prev + 1);
+      }, 90);
+    } else if (!isDeleting && charIndex === currentWord.length) {
+      // Pause at full word before deleting
+      timer = setTimeout(() => {
+        setIsDeleting(true);
+      }, 2000);
+    } else if (isDeleting && charIndex > 0) {
+      // Deleting character
+      timer = setTimeout(() => {
+        setCharIndex((prev) => prev - 1);
+      }, 45);
+    } else if (isDeleting && charIndex === 0) {
+      // Switch to next word
+      setIsDeleting(false);
+      setWordIndex((prev) => (prev + 1) % typewriterWords.length);
+    }
+
+    return () => clearTimeout(timer);
+  }, [charIndex, isDeleting, wordIndex, typewriterWords]);
+
+  const currentTypedText = typewriterWords[wordIndex]!.substring(0, charIndex);
 
   return (
     <section className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#05070c] transition-colors duration-300 border-b border-slate-200 dark:border-slate-900/60 py-12 md:py-16 lg:py-24">
@@ -34,11 +80,14 @@ export default function HeroSection() {
             <span>★ OVER 5,000 TITLES READY TO PLAY</span>
           </div>
 
-          {/* Heading */}
-          <h1 className="animate-fade-in-up animate-delay-100 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-extrabold text-slate-900 dark:text-white leading-[1.1] tracking-tight mb-6">
+          {/* Heading with Typewriter Effect */}
+          <h1 className="animate-fade-in-up animate-delay-100 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight mb-6 min-h-[140px] sm:min-h-[170px] md:min-h-[210px]">
             Play Thousands of
             <br />
-            <span className="text-gradient-cyan drop-shadow-[0_2px_15px_rgba(34,211,238,0.2)]">Free Online Games</span>
+            <span className="text-gradient-cyan drop-shadow-[0_2px_15px_rgba(34,211,238,0.2)]">
+              {currentTypedText}
+            </span>
+            <span className="inline-block w-[3px] h-[0.85em] bg-cyan-400 dark:bg-cyan-300 ml-1.5 translate-y-[0.1em] animate-pulse shadow-[0_0_10px_#22d3ee]" />
             <br />
             Instantly
           </h1>

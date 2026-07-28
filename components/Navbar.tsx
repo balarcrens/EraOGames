@@ -3,7 +3,8 @@
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Gamepad2, Search, Menu, X, Home, Compass, Moon, Sun, Star, Globe, BookOpen, ChevronDown, Shield } from "lucide-react";
+import { games } from "@/data/games";
+import { Gamepad2, Search, Menu, X, Home, Compass, Moon, Sun, Star, Globe, BookOpen, ChevronDown, Shield, Shuffle, Sparkles } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/", icon: Home },
@@ -15,7 +16,7 @@ const navLinks = [
 ];
 
 const trustLinks = [
-  { label: "About", href: "/about", icon: Compass },
+  { label: "About Us", href: "/about", icon: Compass },
   { label: "Contact", href: "/contact", icon: Globe },
   { label: "How We Review Games", href: "/how-we-review-games", icon: Shield },
   { label: "Content Policy", href: "/content-policy", icon: Shield },
@@ -24,7 +25,7 @@ const trustLinks = [
   { label: "Privacy Policy", href: "/privacy", icon: Shield },
   { label: "Terms of Service", href: "/terms", icon: Shield },
   { label: "Cookies Policy", href: "/cookies", icon: Shield },
-  { label: "DMCA", href: "/dmca", icon: Shield },
+  { label: "DMCA Notice", href: "/dmca", icon: Shield },
   { label: "Disclaimer", href: "/disclaimer", icon: Shield },
   { label: "Editorial Policy", href: "/editorial-policy", icon: Shield },
 ];
@@ -34,18 +35,54 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [favCount, setFavCount] = useState(0);
   
   const pathname = usePathname();
   const router = useRouter();
 
-  // Load theme on client-side mount
+  // Sync theme and favorites on client mount
   useEffect(() => {
     if (document.documentElement.classList.contains("dark")) {
       setTheme("dark");
     } else {
       setTheme("light");
     }
+
+    const syncFavs = () => {
+      try {
+        const stored: string[] = JSON.parse(localStorage.getItem("eraogames_favorites") || "[]");
+        setFavCount(stored.length);
+      } catch (_) {}
+    };
+    syncFavs();
+    window.addEventListener("favorites_updated", syncFavs);
+    return () => window.removeEventListener("favorites_updated", syncFavs);
   }, []);
+
+  // Keyboard shortcut listener ('/' or 'Ctrl+K' to focus search input)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.key === "/" || (e.ctrlKey && e.key === "k")) && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        const searchInput = document.getElementById("navbar-search-input");
+        if (searchInput) {
+          searchInput.focus();
+        } else {
+          setSearchOpen(true);
+        }
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const handleRandomGame = () => {
+    if (games.length > 0) {
+      const randomIndex = Math.floor(Math.random() * games.length);
+      const randomGame = games[randomIndex]!;
+      router.push(`/game/${randomGame.slug}`);
+    }
+  };
 
   const toggleTheme = () => {
     if (theme === "light") {
@@ -90,18 +127,24 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-5">
               {navLinks.map((link, idx) => {
                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+                const isFavLink = link.label === "Favorites";
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     aria-label={`Browse ${link.label} section`}
-                    className={`animate-fade-in-down relative px-1 py-1 text-sm font-semibold tracking-wide transition-all duration-200 ${isActive
+                    className={`animate-fade-in-down relative px-1 py-1 text-sm font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 ${isActive
                       ? "text-indigo-600 dark:text-white"
                       : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                     style={{ animationDelay: `${0.1 + idx * 0.05}s` }}
                   >
                     <span>{link.label}</span>
+                    {isFavLink && favCount > 0 && (
+                      <span className="px-1.5 py-0.2 bg-gradient-to-r from-rose-500 to-red-500 text-white font-extrabold text-[10px] rounded-full shadow-sm animate-pulse">
+                        {favCount}
+                      </span>
+                    )}
                     {isActive && (
                       <span className="absolute bottom-[-4px] left-0 right-0 h-[2.5px] bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full" />
                     )}
@@ -135,17 +178,28 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Right-Side block (Search + Language + Theme + Hamburger) */}
-            <div className="flex items-center gap-4">
-              {/* Permanent Pill Search Bar for Desktop */}
-              <form onSubmit={handleSearchSubmit} className="animate-fade-in-down animate-delay-200 hidden md:flex items-center relative w-48 lg:w-60 xl:w-72" aria-label="Search game form">
+            {/* Right-Side block (Surprise Me + Search + Theme Switcher + Mobile Toggle) */}
+            <div className="flex items-center gap-3">
+              {/* Surprise Me / Random Game Button */}
+              <button
+                onClick={handleRandomGame}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:scale-105 active:scale-95 shrink-0"
+                title="Play a surprise random game!"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span>Surprise Me</span>
+              </button>
+
+              {/* Permanent Search Bar for Desktop */}
+              <form onSubmit={handleSearchSubmit} className="animate-fade-in-down animate-delay-200 hidden md:flex items-center relative w-44 lg:w-56 xl:w-64" aria-label="Search game form">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
                 <input
+                  id="navbar-search-input"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search games..."
-                  className="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-full font-sans text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all duration-200"
+                  placeholder="Search... (/)"
+                  className="w-full pl-9 pr-4 py-1.5 bg-slate-100 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-full font-sans text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all duration-200"
                   aria-label="Search input text"
                 />
               </form>
