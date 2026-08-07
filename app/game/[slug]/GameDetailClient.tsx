@@ -387,67 +387,79 @@ export default function GameDetailClient({ game, richContent, related, suggested
       </div>
 
       {/* Arcade Game Cabinet Container */}
-      <div
-        ref={containerRef}
-        className={
-          isFullscreen
-            ? "fixed inset-0 z-50 rounded-none w-screen h-screen m-0 p-0 bg-black flex flex-col items-center justify-center overflow-hidden"
-            : `w-full mb-8 ${isTheaterMode ? "max-w-none" : "max-w-5xl mx-auto"}`
-        }
-      >
-        <div
-          className={
-            isFullscreen
-              ? "w-full h-full bg-black border-none p-0 relative flex flex-col justify-center items-center"
-              : "bg-[#0b0f19] border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden p-2 md:p-3 relative"
-          }
-        >
-          {/* Top Marquee Bar */}
-          {!isFullscreen && (
-            <div className="flex items-center justify-between px-3 py-1.5 bg-slate-950/90 rounded-t-xl mb-2 text-[10px] sm:text-xs font-mono text-slate-400 border-b border-slate-800/60">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-emerald-400 font-bold uppercase tracking-wider">WEBGL CANVAS READY</span>
-              </div>
-              <div className="font-display font-extrabold text-slate-200 tracking-widest uppercase truncate max-w-[200px] sm:max-w-none">
-                ERA-OG CABINET: {game.title}
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-amber-400 font-bold">★ {game.rating.toFixed(1)}</span>
-              </div>
-            </div>
-          )}
-
-          {/* Iframe Viewport */}
+      {(() => {
+        const isPortrait = game.orientation === "portrait";
+        return (
           <div
+            ref={containerRef}
             className={
               isFullscreen
-                ? "relative bg-black overflow-hidden w-full h-full flex-1 border-none rounded-none"
-                : `relative bg-black overflow-hidden rounded-xl border border-slate-900 ${
-                    isTheaterMode
-                      ? "w-full h-[75vh]"
-                      : "w-full aspect-[16/9] min-h-[300px] sm:min-h-[420px] md:min-h-[500px]"
-                  }`
+                ? "fixed inset-0 z-50 rounded-none w-screen h-screen m-0 p-0 bg-black flex flex-col items-center justify-center overflow-hidden"
+                : `w-full mb-8 ${isTheaterMode ? "max-w-none" : isPortrait ? "max-w-lg mx-auto" : "max-w-5xl mx-auto"}`
             }
           >
-            {isLoading && (
-              <div className="absolute inset-0 z-30 bg-[#080b11] flex flex-col items-center justify-center transition-opacity duration-300">
-                <div className="flex flex-col items-center gap-4 text-center p-4">
-                  <div className="relative w-14 h-14 flex items-center justify-center">
-                    <div className="absolute inset-0 border-4 border-dashed border-indigo-500 rounded-full animate-spin" />
-                    <Gamepad className="w-7 h-7 text-indigo-500 animate-pulse" />
+            <div
+              className={
+                isFullscreen
+                  ? "w-full h-full bg-black border-none p-0 relative flex flex-col justify-center items-center"
+                  : "bg-[#0b0f19] border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden p-2 md:p-3 relative"
+              }
+            >
+              {/* Top Marquee Bar */}
+              {!isFullscreen && (
+                <div className="flex items-center justify-between px-3 py-1.5 bg-slate-950/90 rounded-t-xl mb-2 text-[10px] sm:text-xs font-mono text-slate-400 border-b border-slate-800/60">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-emerald-400 font-bold uppercase tracking-wider">
+                      {isPortrait ? "PORTRAIT MODE" : "WEBGL CANVAS READY"}
+                    </span>
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-display font-bold text-slate-200 tracking-wide uppercase">
-                      Booting {game.title}...
-                    </h3>
-                    <p className="text-xs text-slate-400 font-mono">
-                      INITIALIZING WEBGL SANDBOX ENGINE
-                    </p>
+                  <div className="font-display font-extrabold text-slate-200 tracking-widest uppercase truncate max-w-[180px] sm:max-w-none">
+                    ERA-OG CABINET: {game.title}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-amber-400 font-bold">★ {game.rating.toFixed(1)}</span>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+
+              {/* Iframe Viewport */}
+              <div
+                className={
+                  isFullscreen
+                    ? "relative bg-black overflow-hidden w-full h-full flex-1 border-none rounded-none"
+                    : isTheaterMode
+                    ? "relative bg-black overflow-hidden rounded-xl border border-slate-900 w-full h-[75vh]"
+                    : isPortrait
+                    ? "relative bg-black overflow-hidden rounded-xl border border-slate-900 w-full aspect-[9/16] max-h-[72vh] min-h-[460px] mx-auto"
+                    : "relative bg-black overflow-hidden rounded-xl border border-slate-900 w-full aspect-[16/9] min-h-[300px] sm:min-h-[420px] md:min-h-[500px]"
+                }
+              >
+                {isLoading && (
+                  <div className="absolute inset-0 z-30 bg-[#080b11] flex flex-col items-center justify-center transition-opacity duration-300">
+                    {game.bannerImage && (
+                      <img
+                        src={game.bannerImage}
+                        alt={game.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-20 filter blur-md"
+                      />
+                    )}
+                    <div className="relative z-10 flex flex-col items-center gap-4 text-center p-4">
+                      <div className="relative w-14 h-14 flex items-center justify-center">
+                        <div className="absolute inset-0 border-4 border-dashed border-indigo-500 rounded-full animate-spin" />
+                        <Gamepad className="w-7 h-7 text-indigo-500 animate-pulse" />
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-base font-display font-bold text-slate-200 tracking-wide uppercase">
+                          Booting {game.title}...
+                        </h3>
+                        <p className="text-xs text-slate-400 font-mono">
+                          INITIALIZING GAMEPIX WEBGL SANDBOX
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
             {isFullscreen && (
               <button
@@ -471,6 +483,8 @@ export default function GameDetailClient({ game, richContent, related, suggested
           </div>
         </div>
       </div>
+    );
+  })()}
 
       {/* Quick Specs Cards Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-8">

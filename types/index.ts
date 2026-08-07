@@ -4,6 +4,7 @@ export interface Game {
   slug: string;
   category: GameCategory;
   thumbnail: string;
+  bannerImage?: string;
   embedUrl: string;
   description: string;
   instructions: string;
@@ -11,6 +12,8 @@ export interface Game {
   plays: number;
   width?: string;
   height?: string;
+  orientation?: "all" | "portrait" | "landscape";
+  qualityScore?: number;
   tags?: string[];
 }
 

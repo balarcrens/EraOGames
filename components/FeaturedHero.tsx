@@ -6,19 +6,11 @@ import { games } from "@/data/games";
 import type { Game } from "@/types";
 import { Play, Star, ChevronRight } from "lucide-react";
 
-const FEATURED_SLUGS = [
-  "momentum",
-  "street-mayhem-driver",
-  "turret-defend-apocalypse",
-  "number-slide",
-  "off-the-hook-ring-puzzle"
-];
-
 export default function FeaturedHero() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Retrieve full game data based on the featured slugs
-  const featuredGames = FEATURED_SLUGS.map((slug) => games.find((g) => g.slug === slug)).filter((g): g is Game => !!g);
+  // Retrieve top games dynamically from the games dataset
+  const featuredGames = games.slice(0, 6);
 
   if (featuredGames.length < 3) return null;
 
@@ -56,7 +48,7 @@ export default function FeaturedHero() {
         <div key={activeGame.slug} className="animate-fade-in lg:col-span-3 relative h-[280px] sm:h-[400px] md:h-[450px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-900 bg-white dark:bg-[#0C0F17] group">
           {/* Background image */}
           <img
-            src={activeGame.thumbnail}
+            src={activeGame.bannerImage || activeGame.thumbnail}
             alt={activeGame.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -82,7 +74,7 @@ export default function FeaturedHero() {
                 <span>{activeGame.rating.toFixed(1)}</span>
               </span>
               <span className="text-slate-500">•</span>
-              <span className="uppercase tracking-wider">{activeGame.category} / RPG</span>
+              <span className="uppercase tracking-wider">{activeGame.category} Game</span>
             </div>
           </div>
 
@@ -104,7 +96,7 @@ export default function FeaturedHero() {
             className="relative flex-1 h-[120px] sm:h-[190px] lg:h-auto rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-900 bg-white dark:bg-[#0C0F17] group cursor-pointer"
           >
             <img
-              src={rightGame1.thumbnail}
+              src={rightGame1.bannerImage || rightGame1.thumbnail}
               alt={rightGame1.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -115,7 +107,7 @@ export default function FeaturedHero() {
                 {rightGame1.title}
               </h4>
               <p className="text-[10px] text-slate-300 font-medium uppercase tracking-wider mt-0.5">
-                {rightGame1.category} • Match
+                {rightGame1.category}
               </p>
             </div>
 
@@ -131,7 +123,7 @@ export default function FeaturedHero() {
             className="relative flex-1 h-[140px] sm:h-[190px] lg:h-auto rounded-2xl overflow-hidden border border-slate-900 bg-[#0C0F17] group cursor-pointer"
           >
             <img
-              src={rightGame2.thumbnail}
+              src={rightGame2.bannerImage || rightGame2.thumbnail}
               alt={rightGame2.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -142,7 +134,7 @@ export default function FeaturedHero() {
                 {rightGame2.title}
               </h4>
               <p className="text-[10px] text-slate-300 font-medium uppercase tracking-wider mt-0.5">
-                {rightGame2.category} • Match
+                {rightGame2.category}
               </p>
             </div>
 

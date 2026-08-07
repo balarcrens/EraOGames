@@ -7,9 +7,9 @@ import { Play, ArrowRight, Gamepad2 } from "lucide-react";
 
 export default function HeroSection() {
   // Retrieve thumbnails for the floating cards from actual games
-  const game1 = games.find((g) => g.slug === "street-mayhem-driver") || games[0]!;
-  const game2 = games.find((g) => g.slug === "off-the-hook-ring-puzzle") || games[1]!;
-  const game3 = games.find((g) => g.slug === "momentum") || games[3]!;
+  const game1 = games[0]!;
+  const game2 = games[1] || games[0]!;
+  const game3 = games[2] || games[0]!;
 
   const typewriterWords = useMemo(
     () => [

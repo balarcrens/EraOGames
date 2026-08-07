@@ -1,8 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const FEED_URL = 'https://gamemonetize.com/feed.php?format=0&links=0&page=1';
-const OUTPUT_FILE = path.join(__dirname, '../data/games.ts');
+const SID = '7A588';
+const BASE_FEED_URL = `https://feeds.gamepix.com/v2/json?sid=${SID}&pagination=96`;
+const JSON_OUTPUT_FILE = path.join(__dirname, '../data/games.json');
+const TS_OUTPUT_FILE = path.join(__dirname, '../data/games.ts');
 
 function hash(str) {
   let h = 0;
@@ -37,169 +39,168 @@ function cleanText(text) {
     .replace(/&bull;/g, "•")
     .replace(/&ndash;/g, "-")
     .replace(/&nbsp;/g, " ")
+    .replace(/<[^>]*>/g, "")
     .replace(/[\s\n\r]+/g, " ")
     .trim();
 }
 
-function mapCategory(feedCategory, tagsString) {
+function mapCategory(feedCategory) {
   const cat = (feedCategory || "").toLowerCase().trim();
   
-  if (cat === "puzzle" || cat === "bejeweled") return "Puzzle";
-  if (cat === "shooting" || cat === "action") return "Action";
-  if (cat === "racing") return "Racing";
-  if (cat === "sports" || cat === "soccer") return "Sports";
-  if (cat === "multiplayer" || cat === "2 player" || cat === ".io") return "Multiplayer";
-  if (cat === "adventure" || cat === "3d" || cat === "boys") return "Adventure";
-  
-  // Tag-based checks if it's still uncategorized or "Arcade" but tags suggest otherwise
-  const tags = (tagsString || "").toLowerCase();
-  if (tags.includes("puzzle") || tags.includes("matching")) return "Puzzle";
-  if (tags.includes("shoot") || tags.includes("gun") || tags.includes("action") || tags.includes("zombie")) return "Action";
-  if (tags.includes("race") || tags.includes("driving") || tags.includes("car")) return "Racing";
-  if (tags.includes("sport") || tags.includes("soccer") || tags.includes("football")) return "Sports";
-  if (tags.includes("multiplayer") || tags.includes("2 player") || tags.includes("2-player")) return "Multiplayer";
-  if (tags.includes("adventure") || tags.includes("rpg")) return "Adventure";
+  if (["action", "shooter", "first-person-shooter", "fighting", "battle", "sniper", "gun", "zombie", "war", "tanks", "gangster", "ninja", "archery", "hunting", "survival"].includes(cat)) {
+    return "Action";
+  }
+  if (["racing", "car", "driving", "dirt-bike", "flight", "skateboard", "airplane", "runner", "parkour"].includes(cat)) {
+    return "Racing";
+  }
+  if (["puzzle", "match-3", "2048", "hidden-object", "memory", "drawing", "trivia", "educational", "math", "brain", "jigsaw-puzzles", "bubble-shooter", "tetris", "jewel", "mahjong", "coloring", "escape", "block", "chess", "checkers", "board", "card", "word"].includes(cat)) {
+    return "Puzzle";
+  }
+  if (["adventure", "platformer", "simulation", "simulator", "farming", "building", "minecraft", "granny", "horror", "scary", "monster", "dinosaur", "animal", "cats", "robots", "anime"].includes(cat)) {
+    return "Adventure";
+  }
+  if (["multiplayer", "two-player", "2-player", "io"].includes(cat)) {
+    return "Multiplayer";
+  }
+  if (["sports", "basketball", "golf", "soccer", "boxing", "bowling", "baseball", "fishing"].includes(cat)) {
+    return "Sports";
+  }
   
   return "Arcade";
 }
 
 async function run() {
-  const pages = [1, 2, 3];
-  let rawGames = [];
+  const maxPages = 30; // Fetch top 30 pages of 96 items (~2,880 candidate games)
+  let rawItems = [];
   
-  for (const page of pages) {
-    const url = `https://gamemonetize.com/feed.php?format=0&links=0&page=${page}`;
-    console.log(`Fetching games feed page ${page} from ${url}...`);
+  console.log(`Starting GamePix feed ingestion (SID: ${SID}). Target max pages: ${maxPages}...`);
+
+  for (let page = 1; page <= maxPages; page++) {
+    const feedUrl = `${BASE_FEED_URL}&page=${page}`;
+    console.log(`Fetching page ${page}/${maxPages} from GamePix...`);
     try {
-      const res = await fetch(url);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const res = await fetch(feedUrl, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
       if (!res.ok) {
-        throw new Error(`HTTP error! status: ${res.status}`);
+        console.warn(`⚠️ HTTP status ${res.status} on page ${page}. Stopping pagination.`);
+        break;
       }
-      const pageGames = await res.json();
-      console.log(`Fetched ${pageGames.length} games from page ${page}.`);
-      rawGames = rawGames.concat(pageGames);
+      const data = await res.json();
+      const items = data.items || [];
+      if (items.length === 0) {
+        console.log(`Page ${page} returned 0 items. Ingestion completed.`);
+        break;
+      }
+      console.log(`Fetched ${items.length} games from page ${page}.`);
+      rawItems = rawItems.concat(items);
     } catch (err) {
-      console.error(`Error fetching page ${page}:`, err);
+      console.error(`Error fetching page ${page}:`, err.message);
+      break;
     }
   }
 
-  console.log(`Total fetched raw games: ${rawGames.length}. De-duplicating and processing...`);
-  
-  // De-duplicate based on id
+  console.log(`Total raw items fetched: ${rawItems.length}. Deduplicating and processing...`);
+
   const seenIds = new Set();
-  const uniqueRawGames = [];
-  for (const g of rawGames) {
-    if (!g.id) continue;
-    if (!seenIds.has(g.id)) {
-      seenIds.add(g.id);
-      uniqueRawGames.push(g);
+  const usedSlugs = new Set();
+  const mappedGames = [];
+
+  for (const item of rawItems) {
+    if (!item.id || !item.title || !item.url) continue;
+    if (seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+
+    const title = cleanText(item.title);
+    let baseSlug = item.namespace ? slugify(item.namespace) : slugify(title);
+    if (!baseSlug) baseSlug = 'game';
+
+    let finalSlug = baseSlug;
+    let counter = 2;
+    while (usedSlugs.has(finalSlug)) {
+      finalSlug = `${baseSlug}-${counter++}`;
+    }
+    usedSlugs.add(finalSlug);
+
+    const hVal = hash(item.id);
+    const qScore = typeof item.quality_score === 'number' ? item.quality_score : 0.85;
+    
+    // Rating 4.0 - 5.0 range based on quality_score & hash
+    const ratingCalc = 4.0 + (qScore * 0.8) + ((hVal % 20) / 100);
+    const rating = Number(Math.min(5.0, Math.max(4.0, ratingCalc)).toFixed(1));
+
+    // Plays 15,000 - 500,000 range based on quality score & hash
+    const plays = 15000 + Math.round(qScore * 420000) + (hVal % 65000);
+
+    const category = mapCategory(item.category);
+    const description = cleanText(item.description || "");
+
+    const mapped = {
+      id: String(item.id).trim(),
+      title: title,
+      slug: finalSlug,
+      category: category,
+      thumbnail: item.image ? String(item.image).trim() : (item.banner_image ? String(item.banner_image).trim() : ""),
+      bannerImage: item.banner_image ? String(item.banner_image).trim() : (item.image ? String(item.image).trim() : ""),
+      embedUrl: String(item.url).trim(),
+      description: description,
+      instructions: "",
+      rating: rating,
+      plays: plays,
+      width: item.width ? String(item.width) : "800",
+      height: item.height ? String(item.height) : "600",
+      orientation: item.orientation ? String(item.orientation) : "all",
+      qualityScore: qScore,
+      tags: [category.toLowerCase(), item.category ? cleanText(item.category) : ""].filter(Boolean)
+    };
+
+    mappedGames.push(mapped);
+  }
+
+  console.log(`Mapped ${mappedGames.length} unique games. Sorting by quality score and plays...`);
+  mappedGames.sort((a, b) => (b.qualityScore * 0.7 + b.plays * 0.3) - (a.qualityScore * 0.7 + a.plays * 0.3));
+
+  // Validate top games embed URL responsiveness in parallel batches
+  async function validateEmbedUrl(url) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch(url, { method: 'GET', signal: controller.signal });
+      clearTimeout(timeoutId);
+      return res.status === 200;
+    } catch (e) {
+      return false;
     }
   }
-  
-  try {
-    console.log(`Processing ${uniqueRawGames.length} unique games...`);
 
-    const usedSlugs = new Set();
-    const mappedGames = [];
+  console.log(`Validating embed URLs for top games batch...`);
+  const batchSize = 40;
+  const gamesToValidate = mappedGames.slice(0, 300);
+  const remainingGames = mappedGames.slice(300);
 
-    for (const raw of uniqueRawGames) {
-      if (!raw.id || !raw.title || !raw.url) {
-        continue;
-      }
+  const validatedTop = [];
+  for (let i = 0; i < gamesToValidate.length; i += batchSize) {
+    const batch = gamesToValidate.slice(i, i + batchSize);
+    const results = await Promise.all(batch.map(async (g) => {
+      const ok = await validateEmbedUrl(g.embedUrl);
+      return { game: g, ok };
+    }));
+    results.forEach(r => {
+      if (r.ok) validatedTop.push(r.game);
+      else console.log(`❌ Filtered unreachable embed URL: "${r.game.title}" (${r.game.embedUrl})`);
+    });
+  }
 
-      const title = cleanText(raw.title);
-      let slug = slugify(title);
-      if (!slug) slug = 'game';
-      
-      let finalSlug = slug;
-      let counter = 2;
-      while (usedSlugs.has(finalSlug)) {
-        finalSlug = `${slug}-${counter++}`;
-      }
-      usedSlugs.add(finalSlug);
+  const finalGames = validatedTop.concat(remainingGames);
 
-      const hVal = hash(raw.id);
-      const rating = Number((4.0 + (hVal % 11) / 10).toFixed(1)); // 4.0 - 5.0
-      const plays = 10000 + (hVal % 490001); // 10,000 - 500,000
+  console.log(`Final processed games count: ${finalGames.length}.`);
 
-      const tags = raw.tags
-        ? raw.tags.split(',').map(t => cleanText(t)).filter(Boolean)
-        : [];
+  console.log(`Writing JSON data to ${JSON_OUTPUT_FILE}...`);
+  fs.writeFileSync(JSON_OUTPUT_FILE, JSON.stringify(finalGames, null, 2), 'utf-8');
 
-      const mapped = {
-        id: raw.id.trim(),
-        title: title,
-        slug: finalSlug,
-        category: mapCategory(raw.category, raw.tags),
-        thumbnail: raw.thumb ? raw.thumb.trim() : "",
-        embedUrl: raw.url.trim(),
-        description: cleanText(raw.description),
-        instructions: cleanText(raw.instructions),
-        rating: rating,
-        plays: plays,
-        width: raw.width ? raw.width.trim() : "800",
-        height: raw.height ? raw.height.trim() : "600",
-        tags: tags
-      };
-
-      mappedGames.push(mapped);
-    }
-
-    console.log(`Successfully mapped ${mappedGames.length} games. Starting validation check on the newest games...`);
-
-    // Helper function to validate embed URLs
-    async function validateEmbedUrl(url) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3500);
-        const res = await fetch(url, { method: 'GET', signal: controller.signal });
-        clearTimeout(timeoutId);
-        return res.status === 200;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    // Validate the newest 250 games in parallel batches (most likely to contain draft or broken entries)
-    async function validateGamesList(gamesToValidate) {
-      console.log(`Validating ${gamesToValidate.length} newest game URLs in parallel...`);
-      const validated = [];
-      const batchSize = 30;
-      for (let i = 0; i < gamesToValidate.length; i += batchSize) {
-        const batch = gamesToValidate.slice(i, i + batchSize);
-        const results = await Promise.all(batch.map(async (g) => {
-          const ok = await validateEmbedUrl(g.embedUrl);
-          if (!ok) {
-            console.log(`❌ Removing non-working game: "${g.title}" (ID: ${g.id}) | URL: ${g.embedUrl}`);
-          }
-          return { game: g, ok };
-        }));
-        results.forEach(r => {
-          if (r.ok) validated.push(r.game);
-        });
-      }
-      return validated;
-    }
-
-    // Sort chronologically to get the newest games first
-    mappedGames.sort((a, b) => parseInt(b.id) - parseInt(a.id));
-
-    const newestGames = mappedGames.slice(0, 250);
-    const olderGames = mappedGames.slice(250);
-
-    const validatedNewest = await validateGamesList(newestGames);
-    const finalGames = validatedNewest.concat(olderGames);
-
-    console.log(`Successfully mapped and validated ${finalGames.length} games (${mappedGames.length - finalGames.length} failed validation).`);
-
-    // Sort games by plays descending by default
-    finalGames.sort((a, b) => b.plays - a.plays);
-
-    const jsonOutputFile = path.join(__dirname, '../data/games.json');
-    console.log(`Writing JSON data to ${jsonOutputFile}...`);
-    fs.writeFileSync(jsonOutputFile, JSON.stringify(finalGames, null, 2), 'utf-8');
-
-    const tsContent = `import type { Game } from "@/types";
+  const tsContent = `import type { Game } from "@/types";
 import gamesJson from "./games.json";
 
 export const categories = [
@@ -215,13 +216,10 @@ export const categories = [
 export const games: Game[] = gamesJson as Game[];
 `;
 
-    console.log(`Writing TS wrapper to ${OUTPUT_FILE}...`);
-    fs.writeFileSync(OUTPUT_FILE, tsContent, 'utf-8');
-    console.log('Done!');
-  } catch (err) {
-    console.error('Error during fetch-games:', err);
-    process.exit(1);
-  }
+  console.log(`Writing TS wrapper to ${TS_OUTPUT_FILE}...`);
+  fs.writeFileSync(TS_OUTPUT_FILE, tsContent, 'utf-8');
+
+  console.log('✅ Ingestion completed successfully!');
 }
 
 run();
