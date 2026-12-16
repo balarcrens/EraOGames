@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Cookie, Settings, Gamepad2, Sliders, Shield, Home } from "lucide-react";
 
 export const metadata = {
-  title: "Cookies Policy - EraOGames | OG Era Games & Era of Games",
-  description: "Read the Cookies Policy for EraOGames. Understand how functional and third-party cookies are used to optimize game loading times.",
+  title: "Cookie Policy | EraOGames",
+  description: "Learn how EraOGames uses browser storage and how third-party games, analytics, and advertising may use cookies.",
   alternates: {
     canonical: "/cookies/",
   },
@@ -38,7 +38,7 @@ export default function CookiesPage() {
           <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-5 font-bold uppercase tracking-widest">
-          Last updated: June 12, 2026
+          Last updated: December 16, 2026
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function CookiesPage() {
       <div className="space-y-6">
         {/* Intro */}
         <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium leading-relaxed text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium">
-          This Cookies Policy explains what cookies are, how EraOGames uses them, and how third-party embedded games might access them when you play.
+          This policy describes browser storage used by EraOGames and cookies or similar technologies that may be used by third-party games, analytics, and advertising services.
         </div>
 
         {/* Section 1 */}
@@ -67,11 +67,11 @@ export default function CookiesPage() {
             <span>2. How EraOGames Uses Cookies</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            EraOGames itself does NOT use advertising cookies or tracking tools like pixels. We use browser `LocalStorage` and session parameters to remember:
+            EraOGames uses browser local storage (rather than first-party cookies) to remember:
           </p>
           <ul className="list-disc pl-5 text-sm text-slate-500 dark:text-slate-400 space-y-2 font-medium">
-            <li>Search parameters on the game explorer screen.</li>
-            <li>Category tabs and sorting preferences.</li>
+            <li>Your selected light or dark theme.</li>
+            <li>Favorite games, recently played games, and private notes saved on this browser.</li>
           </ul>
         </div>
 
@@ -82,12 +82,12 @@ export default function CookiesPage() {
             <span>3. Third-Party Game Frame Cookies</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            Because our games run in embedded standard iframe configurations, third-party game platforms (like GameDistribution) place their own cookies and local browser storage. These are required to:
+            Games are embedded from third-party providers. Advertising scripts and embedded games may use their own cookies or similar storage and process information under their own privacy policies. EraOGames does not control those technologies. They may be used to:
           </p>
           <ul className="list-disc pl-5 text-sm text-slate-500 dark:text-slate-400 space-y-2 font-medium">
-            <li>Save your in-game progress (such as unlocked levels or characters).</li>
-            <li>Render local scoreboards and top ratings.</li>
-            <li>Serve appropriate lightweight HTML5 scripts.</li>
+            <li>Provide or measure advertising and prevent invalid traffic.</li>
+            <li>Support features or remember settings within a third-party game.</li>
+            <li>Measure how embedded content is used.</li>
           </ul>
         </div>
 
@@ -98,7 +98,7 @@ export default function CookiesPage() {
             <span>4. Managing Cookies</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            You can clear or block cookies at any time through your browser settings. Please note that blocking third-party cookies might prevent in-game progress or save files from persisting correctly between browser sessions.
+            You can clear or block cookies and site data through your browser settings. Blocking third-party storage may affect advertising or features provided by game publishers. EraOGames favorites and notes are stored separately in local storage and may be removed when you clear this site&apos;s data.
           </p>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
             For general questions about our cookie procedures, write us a note on our <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline" aria-label="Navigate to contact us page to ask questions about cookies">Contact Us</Link> page.

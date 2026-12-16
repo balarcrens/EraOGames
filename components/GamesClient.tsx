@@ -20,8 +20,7 @@ import {
   Gamepad,
   Filter,
   ChevronLeft,
-  ChevronRight,
-  ThumbsUp
+  ChevronRight
 } from "lucide-react";
 
 interface GamesClientProps {
@@ -284,7 +283,7 @@ export default function GamesClient({ games, categories, hideFilters = false }: 
 
         {/* Search Box */}
         <div className="space-y-1.5">
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <label htmlFor="minimum-listed-rating" className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             Search Games
           </label>
           <div className="relative">
@@ -311,18 +310,19 @@ export default function GamesClient({ games, categories, hideFilters = false }: 
 
         {/* Sort By Dropdown */}
         <div className="space-y-1.5">
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <label htmlFor="game-sort" className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             Sort By
           </label>
           <div className="relative">
             <select
+              id="game-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 rounded-xl font-sans text-sm text-slate-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40 appearance-none cursor-pointer"
               aria-label="Sort list sort order selection"
             >
               <option value="popular">Most Played</option>
-              <option value="rating">Highest Liked</option>
+              <option value="rating">Highest Listed Rating</option>
               <option value="alpha">Alphabetical (A-Z)</option>
             </select>
             <div className="absolute pointer-events-none right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-xs">
@@ -331,18 +331,18 @@ export default function GamesClient({ games, categories, hideFilters = false }: 
           </div>
         </div>
 
-        {/* Min Likes Slider */}
+        {/* Minimum Listed Rating Slider */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Min Likes
+            <label htmlFor="minimum-listed-rating" className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Minimum Listed Rating
             </label>
             <span className="text-xs font-bold text-emerald-500 flex items-center gap-0.5">
-              <ThumbsUp className="w-3 h-3 fill-current" />
-              {minRating > 0 ? `${Math.round(minRating * 20)}%+` : "Any"}
+              {minRating > 0 ? `${minRating.toFixed(1)} / 5+` : "Any rating"}
             </span>
           </div>
           <input
+            id="minimum-listed-rating"
             type="range"
             min="0"
             max="5"
@@ -350,12 +350,12 @@ export default function GamesClient({ games, categories, hideFilters = false }: 
             value={minRating}
             onChange={(e) => setMinRating(parseFloat(e.target.value))}
             className="w-full accent-emerald-500 dark:accent-emerald-600 cursor-pointer bg-slate-100 dark:bg-slate-800 h-1.5 rounded-lg"
-            aria-label="Minimum rating threshold slider filter"
+            aria-label="Minimum listed rating out of 5"
           />
           <div className="flex justify-between text-[10px] font-medium text-slate-400 dark:text-slate-500">
-            <span>0%</span>
-            <span>50%</span>
-            <span>100%</span>
+            <span>0 / 5</span>
+            <span>2.5 / 5</span>
+            <span>5 / 5</span>
           </div>
         </div>
 

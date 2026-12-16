@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Shield, Home, FileText, Gamepad2, Megaphone, Cookie, Mail, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy - EraOGames | OG Era Games & Era of Games",
-  description: "Read the Privacy Policy for EraOGames. Understand how we handle data, cookies, and respect user privacy on our free online games portal.",
+  title: "Privacy Policy | EraOGames",
+  description: "See what browser storage EraOGames uses and how third-party games, analytics, and advertising may process information.",
   alternates: {
     canonical: "/privacy/",
   },
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-5 font-bold uppercase tracking-widest">
-          Last updated: June 12, 2026
+          Last updated: December 16, 2026
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       <div className="space-y-6">
         {/* Intro */}
         <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium leading-relaxed text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium">
-          Welcome to EraOGames! Your privacy is incredibly important to us. Because we are a lightweight, instant-play games portal, we do not require you to create user accounts, type in personal passwords, or upload files. However, we do collect some minimal information to keep the site functioning quickly and correctly.
+          EraOGames does not require an account to browse games. This site uses browser storage for features such as your theme, favorites, recently played games, and private game notes. Third-party game providers, analytics services, and advertising partners may process information when their content or scripts load.
         </div>
 
         {/* Section 1 */}
@@ -56,13 +56,13 @@ export default function PrivacyPage() {
             <span>1. Information We Collect</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            We collect non-identifying operational log details when you browse our site:
+            When third-party games, analytics, or advertisements load, their providers may receive technical information such as your IP address, browser and device details, and interactions with their content. Their processing is governed by their own privacy policies. EraOGames also stores the preferences described in our <Link href="/cookies" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Cookies Policy</Link> in your browser.
           </p>
           <ul className="list-none pl-1 space-y-3">
             {[
-              { title: "Browser & Tech details", desc: "Browser type, version, and screen parameters to render frames correctly." },
-              { title: "Approximate Geography", desc: "Approximate location / geographic area (country level) for local CDN load speeds." },
-              { title: "Aggregated Metrics", desc: "Which games are played, click counts, search terms, and load times." }
+              { title: "Third-party services", desc: "Embedded games, Google analytics and advertising scripts may process technical data and activity when they load." },
+              { title: "Browser storage", desc: "Theme, favorites, recently played games, and game notes are saved locally in your browser." },
+              { title: "Contact requests", desc: "If you choose to email us, your email provider handles the message you send." }
             ].map((item, idx) => (
               <li key={idx} className="flex gap-3 text-sm leading-relaxed">
                 <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
@@ -81,10 +81,10 @@ export default function PrivacyPage() {
             <span>2. Third-Party Game Providers</span>
           </h2>
           <p className="text-sm leading-relaxed font-medium text-slate-500 dark:text-slate-400">
-            EraOGames embeds HTML5 games from third-party distribution websites (such as GameDistribution). When you load these games, the third-party platforms may collect device information, IP addresses, or place cookies to manage game state, scoreboards, and save files.
+            Games are hosted by third-party providers. Opening a game loads their content, which may use cookies or similar technologies and process technical data under the provider&apos;s own privacy policy.
           </p>
           <p className="text-sm leading-relaxed bg-slate-50 dark:bg-slate-900/40 p-4 border-l-4 border-violet-500 rounded-r-xl font-medium text-slate-500 dark:text-slate-400">
-            We recommend checking the respective privacy policy pages of game hosts (e.g., GameDistribution) to see how they collect and utilize your gameplay data.
+            Check the provider&apos;s privacy information before playing if you have questions about its data practices.
           </p>
         </div>
 
@@ -92,13 +92,13 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium space-y-4 hover:-translate-y-0.5 transition-transform duration-200">
           <h2 className="text-lg md:text-xl font-display font-bold text-slate-800 dark:text-white flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-slate-800/80">
             <Megaphone className="w-5 h-5 text-amber-500 shrink-0" />
-            <span>3. Google AdSense & DoubleClick Cookie</span>
+            <span>3. Advertising Services</span>
           </h2>
           <p className="text-sm leading-relaxed font-medium text-slate-500 dark:text-slate-400">
-            Google, as a third-party vendor, uses cookies to serve ads on EraOGames. Google's use of the DoubleClick cookie enables it and its partners to serve ads to our users based on their visit to EraOGames and other sites on the Internet.
+            EraOGames loads Google advertising code and Adsterra advertising scripts, including a social bar and an ad script on game pages. These third parties may use cookies or similar technologies and may process device or usage information to provide, measure, or protect their advertising services. Their data practices are described in their own policies.
           </p>
           <p className="text-sm leading-relaxed font-medium text-slate-500 dark:text-slate-400">
-            Users may opt out of the use of the DoubleClick cookie for interest-based advertising by visiting the{" "}
+            You can manage advertising personalization through the{" "}
             <a 
               href="https://adssettings.google.com" 
               target="_blank" 
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
             >
               Google Ads Settings
             </a>{" "}
-            page, or by opting out of a third-party vendor's use of cookies for interest-based advertising at{" "}
+            page. You can also manage cookies and site data in your browser settings. These controls may not prevent all ads from appearing. For additional information about interest-based advertising, visit{" "}
             <a 
               href="https://aboutads.info" 
               target="_blank" 
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
             <span>4. Cookies Policy link</span>
           </h2>
           <p className="text-sm leading-relaxed font-medium text-slate-500 dark:text-slate-400">
-            We use very simple functional cookies to save local web client preferences (such as your search terms and category choices). For detailed terms, check our dedicated <Link href="/cookies" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline" aria-label="Navigate to read the cookies policy page">Cookies Policy</Link>.
+            EraOGames uses browser local storage for site preferences and does not use it to store passwords or payment details. Third-party games and advertising services may use cookies or similar technologies. Read our <Link href="/cookies" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline" aria-label="Navigate to read the cookies policy page">Cookies Policy</Link> for details.
           </p>
         </div>
 

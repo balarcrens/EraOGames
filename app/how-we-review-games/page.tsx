@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ShieldCheck, Star, Award, CheckCircle2, Home } from "lucide-react";
 
 export const metadata = {
-  title: "How We Review Games - EraOGames Editorial Standards",
-  description: "Learn about EraOGames' 5-point evaluation framework for testing, rating, and approving browser games for quality and safety.",
+  title: "How Game Listings Work | EraOGames",
+  description: "Learn what information appears on EraOGames game pages and what to know about third-party games, ratings, controls, and availability.",
   alternates: {
     canonical: "/how-we-review-games/",
   },
@@ -26,10 +26,10 @@ export default function HowWeReviewGamesPage() {
           <Award className="w-7 h-7" />
         </div>
         <h1 className="text-3xl md:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
-          How We Review & Score Games
+          How Game Listings Work
         </h1>
         <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto font-medium">
-          Our independent 5-point evaluation framework ensures that every title on EraOGames meets strict standards for quality, safety, and performance.
+          Game pages use information available in the catalogue. They are not a guarantee of hands-on testing, age suitability, or performance on every device.
         </p>
       </div>
 
@@ -37,44 +37,44 @@ export default function HowWeReviewGamesPage() {
         <section className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 md:p-8 rounded-2xl shadow-sm space-y-4">
           <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-violet-400" />
-            <span>Our Curatorial Guarantee</span>
+            <span>Third-Party Game Providers</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
-            At EraOGames, we do not automatically aggregate unverified game files. Every single game listed on our platform undergoes rigorous testing by our internal editorial team. We test game performance across multiple browsers, verify that controls respond cleanly on desktop and touchscreen devices, and ensure that content is appropriate for players worldwide.
+            Games are hosted by third-party providers and load from their websites. We do not develop or host the games, and a listing does not mean that EraOGames has tested every title. Availability, controls, content, and performance are determined by the provider and can change.
           </p>
         </section>
 
         {/* 5 Criteria Grid */}
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-            The 5 Pillars of Our Rating System
+            What to Check Before Playing
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 num: "01",
-                title: "Gameplay Mechanics & Depth",
-                desc: "We evaluate whether the core game loop is engaging, responsive, and balanced. Titles must offer clear objectives, satisfying progression, and fluid controls.",
+                title: "Game information",
+                desc: "Descriptions and tags come from available catalogue data and may not cover every game feature.",
               },
               {
                 num: "02",
-                title: "Browser Performance & Frame Rate",
-                desc: "Games are benchmarked to maintain 60 FPS on standard integrated GPUs. We reject games with memory leaks, high latency, or heavy plugin requirements.",
+                title: "Controls",
+                desc: "Controls vary by title. Check the game screen or its publisher information for instructions.",
               },
               {
                 num: "03",
-                title: "Visual & Audio Polish",
-                desc: "We look for clean high-fidelity WebGL graphics, readable screen layouts, and crisp audio design that enhances gameplay without cluttering the screen.",
+                title: "Ratings and play counts",
+                desc: "Figures shown on game pages come from catalogue data; they are not ratings or votes collected by EraOGames.",
               },
               {
                 num: "04",
-                title: "Cross-Platform Accessibility",
-                desc: "Titles must scale responsively across desktop monitors, laptops, iPad/Android tablets, and mobile phones with touch-friendly control options.",
+                title: "Device compatibility",
+                desc: "The site adapts to different screen sizes, but individual games may work differently across browsers and devices.",
               },
               {
                 num: "05",
-                title: "Safety & Family Suitability",
-                desc: "We verify that games contain zero malicious code, zero aggressive ad pop-ups, and conform to family-safe content policies suitable for all ages.",
+                title: "Age suitability",
+                desc: "EraOGames does not assign age ratings. Third-party games and ads may not be suitable for every audience.",
               },
             ].map((pillar, i) => (
               <div key={i} className="p-6 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 rounded-2xl shadow-sm space-y-2">
@@ -86,26 +86,14 @@ export default function HowWeReviewGamesPage() {
           </div>
         </section>
 
-        {/* Rating Scale Breakdown */}
         <section className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 md:p-8 rounded-2xl shadow-sm space-y-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Star className="w-5 h-5 text-amber-400 fill-current" />
-            <span>Score Interpretation Scale</span>
+            <span>About Ratings</span>
           </h2>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
-            {[
-              { score: "4.5 - 5.0 Stars", label: "Masterpiece / Editor's Pick", desc: "Top-tier gameplay, flawless performance, exceptional replayability." },
-              { score: "4.0 - 4.4 Stars", label: "Highly Recommended", desc: "Great mechanics, high fun factor, smooth browser experience." },
-              { score: "3.5 - 3.9 Stars", label: "Solid Casual Pick", desc: "Enjoyable for quick sessions, standard genre gameplay." },
-              { score: "Below 3.5 Stars", label: "Needs Improvement", desc: "Titles undergoing technical optimization or UI polish." },
-            ].map((row, idx) => (
-              <div key={idx} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="font-bold text-indigo-600 dark:text-violet-400 w-36 shrink-0">{row.score}</span>
-                <span className="font-bold text-slate-800 dark:text-white w-48 shrink-0">{row.label}</span>
-                <span className="text-slate-500 dark:text-slate-400 font-medium">{row.desc}</span>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Any rating displayed on a game page is supplied with catalogue data. It is not a score assigned by EraOGames or a summary of reviews submitted on this site.
+          </p>
         </section>
       </div>
     </div>

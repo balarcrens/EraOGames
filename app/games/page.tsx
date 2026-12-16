@@ -4,8 +4,8 @@ import { games, categories } from "@/data/games";
 import { GamepadIcon } from "@/components/Icons";
 
 export const metadata = {
-  title: "Browse All Games - EraOGames | Era of Games Portal",
-  description: "Explore our massive collection of free online games at EraOGames. Find classic OG era games, HTML5 puzzles, action, arcade & drift games instantly.",
+  title: "Browse Free Online Games | EraOGames",
+  description: "Search and browse free online games across action, puzzle, racing, arcade, adventure, sports, and multiplayer categories.",
   alternates: {
     canonical: "/games/",
   },
@@ -35,7 +35,7 @@ export default function GamesPage() {
             Arcade Room
           </h1>
           <p className="text-slate-400 dark:text-slate-500 text-sm font-semibold">
-            Browse and search through <span className="text-slate-800 dark:text-white font-bold">{games.length}</span> free, instant-play HTML5 games
+            Browse and search <span className="text-slate-800 dark:text-white font-bold">{games.length}</span> free online games
           </p>
         </div>
       </div>

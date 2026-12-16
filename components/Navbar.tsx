@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { games } from "@/data/games";
@@ -9,8 +9,7 @@ import { Gamepad2, Search, Menu, X, Home, Compass, Moon, Sun, Star, Globe, BookO
 const navLinks = [
   { label: "Home", href: "/", icon: Home },
   { label: "Categories", href: "/category/all", icon: Compass },
-  { label: "New Games", href: "/games?sortBy=new", icon: Gamepad2 },
-  { label: "Trending", href: "/games?sortBy=popular", icon: Compass },
+  { label: "Popular", href: "/games?sortBy=popular", icon: Compass },
   { label: "Favorites", href: "/games?favorites=true", icon: Star },
   { label: "Blog", href: "/blog", icon: BookOpen },
 ];
@@ -36,6 +35,7 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [favCount, setFavCount] = useState(0);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   
   const pathname = usePathname();
   const router = useRouter();
@@ -75,6 +75,16 @@ export default function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    const menu = mobileMenuRef.current;
+    if (!menu) return;
+    if (isOpen) {
+      menu.removeAttribute("inert");
+    } else {
+      menu.setAttribute("inert", "");
+    }
+  }, [isOpen]);
 
   const handleRandomGame = () => {
     if (games.length > 0) {
@@ -153,11 +163,11 @@ export default function Navbar() {
               })}
               {/* More dropdown */}
               <div className="relative group">
-                <button className="flex items-center gap-1 px-1 py-1 text-sm font-semibold tracking-wide text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200 cursor-pointer">
+                <button className="flex items-center gap-1 rounded-sm px-1 py-1 text-sm font-semibold tracking-wide text-slate-500 transition-colors duration-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:text-white">
                   <span>More</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
-                <div className="absolute top-full right-0 mt-2 w-52 bg-white dark:bg-[#0e1320] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-2 origin-top-right scale-95 group-hover:scale-100">
+                <div className="absolute top-full right-0 z-50 mt-2 w-52 origin-top-right scale-95 rounded-xl border border-slate-200 bg-white py-2 opacity-0 shadow-2xl invisible transition-all duration-200 group-hover:scale-100 group-hover:visible group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:visible group-focus-within:opacity-100 dark:border-slate-800 dark:bg-[#0e1320]">
                   {trustLinks.map((link) => {
                     const Icon = link.icon;
                     const isActive = pathname === link.href;
@@ -195,10 +205,12 @@ export default function Navbar() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
                 <input
                   id="navbar-search-input"
-                  type="text"
+                  name="search"
+                  type="search"
+                  autoComplete="off"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search... (/)"
+                  placeholder="Search games…"
                   className="w-full pl-9 pr-4 py-1.5 bg-slate-100 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-full font-sans text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all duration-200"
                   aria-label="Search input text"
                 />
@@ -227,6 +239,8 @@ export default function Navbar() {
                 onClick={() => setIsOpen(!isOpen)}
                 className="lg:hidden p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200 hover:scale-110"
                 aria-label="Toggle menu navigation drawer"
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -239,13 +253,14 @@ export default function Navbar() {
               <form onSubmit={handleSearchSubmit} className="relative" aria-label="Search game form">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 dark:text-slate-500" />
                 <input
-                  type="text"
+                  name="search"
+                  type="search"
+                  autoComplete="off"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search games..."
+                  placeholder="Search games…"
                   className="w-full pl-12 pr-4 py-2 bg-slate-100 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-full font-sans text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all duration-200"
                   aria-label="Search input text"
-                  autoFocus
                 />
               </form>
             </div>
@@ -254,17 +269,21 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Drawer Menu Sidebar & Backdrop */}
-      <div
+      <button
+        type="button"
         className={`fixed inset-0 z-40 bg-black/40 dark:bg-slate-950/60 backdrop-blur-sm lg:hidden transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
         onClick={closeMenu}
-        aria-label="Close sidebar menu backdrop overlay"
-        role="button"
+        aria-label="Close navigation menu"
+        disabled={!isOpen}
       />
 
       {/* Side Menu Drawer Container */}
       <div
-        className={`fixed top-0 right-0 h-full w-64 max-w-[80vw] bg-white dark:bg-[#05070c] border-l border-slate-200 dark:border-slate-800 z-50 p-6 flex flex-col justify-between shadow-2xl lg:hidden transition-transform duration-300 ease-in-out transform ${isOpen ? "translate-x-0" : "translate-x-full"
+        ref={mobileMenuRef}
+        id="mobile-menu"
+        aria-hidden={!isOpen}
+        className={`fixed top-0 right-0 h-full w-64 max-w-[80vw] overflow-y-auto overscroll-contain bg-white dark:bg-[#05070c] border-l border-slate-200 dark:border-slate-800 z-50 p-6 flex flex-col justify-between shadow-2xl lg:hidden transition-transform duration-300 ease-in-out transform ${isOpen ? "translate-x-0" : "translate-x-full"
           }`}
       >
         <div>

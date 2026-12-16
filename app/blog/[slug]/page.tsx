@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
-import { Home, ChevronRight, Calendar, Clock, User, BookOpen, ArrowLeft } from "lucide-react";
+import { Home, ChevronRight, Clock, User, BookOpen, ArrowLeft } from "lucide-react";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -20,7 +20,6 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
       title: `${post.title} - EraOGames Blog`,
       description: post.excerpt,
       type: "article",
-      publishedTime: post.date,
       authors: [post.author],
       tags: post.tags,
     },
@@ -37,10 +36,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     "headline": post.title,
     "description": post.excerpt,
     "author": {
-      "@type": "Person",
+      "@type": "Organization",
       "name": post.author,
     },
-    "datePublished": post.date,
     "publisher": {
       "@type": "Organization",
       "name": "EraOGames",
@@ -62,7 +60,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     ],
   };
 
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const relatedPosts = [
+    ...blogPosts.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...blogPosts.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 3);
 
   return (
     <>
@@ -107,10 +108,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
               {post.author}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5" />
-              {post.date}
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />

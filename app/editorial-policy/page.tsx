@@ -2,8 +2,8 @@ import Link from "next/link";
 import { FileText, Home, Shield, Star, Heart, BookOpen } from "lucide-react";
 
 export const metadata = {
-  title: "Editorial Policy - EraOGames | OG Era Games & Era of Games",
-  description: "EraOGames editorial policy. Learn about our content standards, game review process, curation guidelines, and commitment to quality.",
+  title: "Editorial Policy | EraOGames",
+  description: "Learn how EraOGames presents third-party game listings, handles corrections, and distinguishes advertising from game information.",
   alternates: {
     canonical: "/editorial-policy/",
   },
@@ -31,13 +31,13 @@ export default function EditorialPolicyPage() {
           <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-5 font-bold uppercase tracking-widest">
-          Last updated: June 12, 2026
+          Last updated: December 16, 2026
         </p>
       </div>
 
       <div className="space-y-6">
         <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium leading-relaxed text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium">
-          At EraOGames, we are committed to providing our readers with accurate, informative, and engaging content. This editorial policy outlines the standards and practices we follow to ensure the quality and integrity of everything we publish.
+          Game listings use catalogue information and descriptions supplied with the game data. They are not hands-on reviews, and details such as controls, availability, and features can change at the publisher&apos;s discretion.
         </div>
 
         <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-premium space-y-4 hover:-translate-y-0.5 transition-transform duration-200">
@@ -46,14 +46,14 @@ export default function EditorialPolicyPage() {
             <span>1. Our Content Standards</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            All content published on EraOGames undergoes a thorough review process to ensure it meets our quality standards:
+            We aim to make the source and limits of our content clear:
           </p>
           <ul className="list-none pl-1 space-y-3">
             {[
-              { title: "Accuracy", desc: "We verify factual claims and ensure game descriptions accurately reflect the actual gameplay experience." },
-              { title: "Originality", desc: "Our content is written by our editorial team. We do not plagiarize or use auto-generated content without substantial human editing." },
-              { title: "Relevance", desc: "All content is directly relevant to our audience of browser gaming enthusiasts." },
-              { title: "Clarity", desc: "We write in clear, accessible language that is easy for readers of all ages to understand." }
+              { title: "Source", desc: "Game descriptions and metadata may come from third-party catalogues or publishers." },
+              { title: "No hands-on claim", desc: "A listing does not mean EraOGames has tested or independently reviewed that game." },
+              { title: "Corrections", desc: "Contact us with the page URL and details if a listing is inaccurate or no longer works." },
+              { title: "Advertising", desc: "Advertisements and sponsored links are separate from game information and are labeled." }
             ].map((item, idx) => (
               <li key={idx} className="flex gap-3 text-sm leading-relaxed">
                 <span className="text-indigo-500 font-bold mt-0.5">•</span>
@@ -71,14 +71,14 @@ export default function EditorialPolicyPage() {
             <span>2. Game Curation Process</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            Games featured on EraOGames are carefully selected based on the following criteria:
+            The catalogue is organized using the information available with each game listing. We do not claim that every title has been individually tested.
           </p>
           <ul className="list-none pl-1 space-y-3">
             {[
-              { title: "Playability", desc: "Games must load quickly, run smoothly, and provide responsive controls across devices." },
-              { title: "Quality", desc: "We prioritize games with polished graphics, solid gameplay mechanics, and good production value." },
-              { title: "Safety", desc: "All games are vetted for appropriate content. We do not host games with violent, explicit, or otherwise harmful material." },
-              { title: "Variety", desc: "We maintain a diverse collection spanning multiple genres to serve different player preferences." }
+              { title: "Availability", desc: "A game can stop working if its publisher changes or removes the hosted version." },
+              { title: "Categories", desc: "Listings are grouped by their supplied genre or tags to help players browse." },
+              { title: "External content", desc: "Games load from their providers and may have separate content, controls, or advertising." },
+              { title: "Player reports", desc: "We can review reports about broken or inappropriate listings through the Contact page." }
             ].map((item, idx) => (
               <li key={idx} className="flex gap-3 text-sm leading-relaxed">
                 <span className="text-red-500 font-bold mt-0.5">•</span>
@@ -106,7 +106,7 @@ export default function EditorialPolicyPage() {
             <span>4. Advertising and Sponsorship</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            EraOGames uses Google AdSense to display advertisements. These ads are clearly distinguishable from editorial content. We do not accept paid placements disguised as editorial content. Sponsored content, if any, will be clearly labeled as such. Our editorial team maintains full independence from advertising partners in all content decisions.
+            EraOGames loads Google and Adsterra advertising scripts. A sponsored link on a game page is labeled. Advertising is separate from the catalogue information; third-party ad providers control the ads they serve.
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export default function EditorialPolicyPage() {
             <span>5. User Contributions</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            We welcome feedback and suggestions from our community. User ratings and favorites are genuine reflections of player preferences and are not manipulated. Game recommendations are based on objective criteria and community engagement metrics.
+            Favorites and notes saved on a game page are stored in the visitor&apos;s browser and are not shared with other players. Ratings and play counts shown in listings are catalogue data, not ratings submitted through EraOGames.
           </p>
         </div>
       </div>

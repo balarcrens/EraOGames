@@ -64,13 +64,9 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
           .filter((g): g is Game => !!g)
           .slice(0, 8);
 
-        if (filtered.length === 0) {
-          setRecentlyPlayed(games.slice(10, 18));
-        } else {
-          setRecentlyPlayed(filtered);
-        }
+        setRecentlyPlayed(filtered);
       } catch (_) {
-        setRecentlyPlayed(games.slice(10, 18));
+        setRecentlyPlayed([]);
       }
     };
     loadHistory();
@@ -80,11 +76,8 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
 
   // Game Subsets
   const featuredGame = games[0] || games[1];
-  const trendingGames = [...games].sort((a, b) => b.plays - a.plays).slice(0, 8);
+  const popularGames = [...games].sort((a, b) => b.plays - a.plays).slice(0, 8);
   const topRatedGames = [...games].sort((a, b) => b.rating - a.rating).slice(0, 12);
-  const freshReleases = [...games].reverse().slice(0, 8);
-  const editorsPicks = games.filter((g) => g.rating >= 4.7).slice(0, 6);
-
   // Collection game filters
   const brainGames = games.filter((g) => g.category === "Puzzle").slice(0, 6);
   const racingGames = games.filter((g) => g.category === "Racing").slice(0, 6);
@@ -115,20 +108,20 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
   // FAQs List
   const homepageFaqs = [
     {
-      q: "Are all games on EraOGames 100% free to play?",
-      a: "Yes, completely! Every game in our directory is 100% free with zero subscriptions, paywalls, or hidden costs.",
+      q: "Do I need to pay to browse the games?",
+      a: "Browsing the EraOGames catalogue is free. The site and third-party game providers may show advertising or have their own terms.",
     },
     {
       q: "Do I need to download or install any files or software?",
-      a: "No downloads are required. All games run directly inside your web browser using HTML5 and WebGL canvas technology.",
+      a: "You do not need to install EraOGames software. Individual games are provided by third parties, so their requirements and compatibility can vary.",
     },
     {
       q: "Can I play EraOGames titles on mobile phones and tablets?",
-      a: "Yes! Our entire platform is responsive and optimized for touch controls on iOS, Android, tablets, and desktop computers.",
+      a: "You can browse the site on a phone or tablet. Whether a particular game works well on your device depends on its provider and controls.",
     },
     {
       q: "How does EraOGames save my high scores and game progress?",
-      a: "Your game records, unlocked stages, and favorites save automatically in your browser's local storage memory.",
+      a: "Favorites and recently played games are saved in this browser. Progress inside a game is handled by its provider and may not persist.",
     },
   ];
 
@@ -138,24 +131,18 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
       <HeroSection />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* 2. Key Platform Statistics Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-white dark:bg-[#0c1020]/80 border border-slate-200 dark:border-slate-800/80 rounded-2xl shadow-sm text-center">
-          <div className="space-y-1">
-            <p className="text-2xl md:text-3xl font-display font-extrabold text-indigo-600 dark:text-violet-400">5,000+</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Free Web Games</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-2xl md:text-3xl font-display font-extrabold text-emerald-500">1.2M+</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Monthly Plays</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-2xl md:text-3xl font-display font-extrabold text-amber-500">60 FPS</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">WebGL Performance</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-2xl md:text-3xl font-display font-extrabold text-cyan-500">100%</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Free & Instant</p>
-          </div>
+        {/* 2. Useful facts about the catalogue */}
+        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1020]/80 sm:grid-cols-3">
+          {[
+            { value: new Intl.NumberFormat("en-US").format(games.length), label: "Games to browse" },
+            { value: String(categories.length), label: "Game categories" },
+            { value: "Browser-based", label: "No EraOGames app needed" },
+          ].map((item) => (
+            <div key={item.label} className="space-y-1 text-center">
+              <p className="text-xl font-semibold text-slate-900 dark:text-white">{item.value}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{item.label}</p>
+            </div>
+          ))}
         </div>
 
         {/* 3. Popular Categories Grid */}
@@ -203,7 +190,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
               <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-violet-400 transition-colors">
                 Browse All
               </span>
-              <span className="text-[10px] text-slate-400 font-medium">5,000+ games</span>
+              <span className="text-[10px] text-slate-400 font-medium">{games.length.toLocaleString()} games</span>
             </Link>
           </div>
         </section>
@@ -214,7 +201,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             <div className="flex items-center gap-2">
               <Flame className="w-5 h-5 text-orange-500" />
               <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white uppercase tracking-wide">
-                Trending Right Now
+                Most-Played Games
               </h2>
             </div>
             <div className="flex items-center gap-2">
@@ -239,7 +226,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             id="trending-shelf"
             className="flex gap-4 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-2"
           >
-            {trendingGames.map((game, idx) => (
+            {popularGames.map((game, idx) => (
               <div key={game.id} className="w-[220px] sm:w-[260px] shrink-0 snap-start">
                 <GameCard game={game} index={idx} variant="below" />
               </div>
@@ -254,7 +241,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-indigo-500" />
                 <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white uppercase tracking-wide">
-                  Continue Playing & Recommended
+                  Pick Up Where You Left Off
                 </h2>
               </div>
             </div>
@@ -269,7 +256,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
               <div className="md:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-violet-500/20 border border-violet-400/30 rounded-full text-violet-300 font-bold text-xs uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>EDITOR SPOTLIGHT GAME</span>
+                  <span>One to Try</span>
                 </div>
                 <h3 className="text-2xl md:text-4xl font-display font-extrabold text-white leading-tight">
                   {featuredGame.title}
@@ -286,7 +273,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
                     <span>Play Now</span>
                   </Link>
                   <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
-                    ★ {featuredGame.rating.toFixed(1)} / 5.0
+                    Catalogue rating: ★ {featuredGame.rating.toFixed(1)} / 5
                   </span>
                 </div>
               </div>
@@ -295,6 +282,9 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
                   <img
                     src={featuredGame.thumbnail}
                     alt={featuredGame.title}
+                    width={640}
+                    height={360}
+                    loading="lazy"
                     className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </Link>
@@ -309,15 +299,15 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-indigo-500" />
               <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white uppercase tracking-wide">
-                Curated Game Collections
+                Explore by Genre
               </h2>
             </div>
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               {[
-                { id: "brain", label: "Brain Training" },
+                { id: "brain", label: "Puzzle Games" },
                 { id: "racing", label: "High-Speed Racing" },
-                { id: "arcade", label: "Retro Arcade" },
-                { id: "sports", label: "Sports Champions" },
+                { id: "arcade", label: "Arcade & Action" },
+                { id: "sports", label: "Sports Games" },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -342,11 +332,11 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             <div className="flex items-center gap-2">
               <Star className="w-5 h-5 text-amber-500 fill-current" />
               <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white uppercase tracking-wide">
-                Top Rated Community Favorites
+                Games with the Highest Listed Ratings
               </h2>
             </div>
             <Link href="/games?sortBy=rating" className="text-xs font-bold text-indigo-600 dark:text-violet-400 hover:underline">
-              View All Rated
+              Browse by Rating
             </Link>
           </div>
           <GameGrid games={topRatedGames} />
@@ -356,19 +346,19 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
         <section className="bg-white dark:bg-[#0c1020] border border-slate-200 dark:border-slate-800/80 p-8 rounded-3xl shadow-sm text-left space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-xl md:text-3xl font-display font-bold text-slate-900 dark:text-white">
-              Why Gamers Choose EraOGames
+              Browse Games Your Way
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Built for speed, privacy, visual quality, and instant entertainment across every screen.
+              Search the catalogue, browse by category, and return to favorites or recently played games saved in this browser.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
             {[
-              { title: "Zero Downloads", desc: "No installation, launchers, or updates required. Play directly in your browser.", icon: Zap },
-              { title: "100% Free Games", desc: "Full access to our entire catalog with zero hidden fees or paywalls.", icon: ShieldCheck },
-              { title: "Cross-Device Support", desc: "Seamless performance on PC, Mac, Chromebook, iOS, and Android devices.", icon: Globe },
-              { title: "High-Fidelity WebGL", desc: "Experience smooth 60 FPS graphics and crisp visual canvas rendering.", icon: Sparkles },
+              { title: "Browser catalogue", desc: "Open a game page without installing EraOGames software.", icon: Zap },
+              { title: "Free to browse", desc: "Explore the catalogue at no cost. The site and game providers may show ads.", icon: ShieldCheck },
+              { title: "Browse by genre", desc: "Explore action, puzzle, racing, sports, and other categories.", icon: Globe },
+              { title: "Play at your pace", desc: "Save favorites and return to recently played games on this browser.", icon: Sparkles },
             ].map((item, i) => {
               const ItemIcon = item.icon;
               return (
@@ -416,8 +406,7 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
                     {post.excerpt}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 mt-4 flex items-center justify-between text-[10px] font-bold text-slate-400">
-                  <span>{post.date}</span>
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 mt-4 flex items-center justify-end text-[10px] font-bold text-slate-400">
                   <span>{post.readTime}</span>
                 </div>
               </Link>

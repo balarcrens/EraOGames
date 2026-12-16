@@ -5,15 +5,28 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "EraOGames - Play Free Online Games | OG Era Games & Era of Games",
+  title: "EraOGames | Free Online Games to Play in Your Browser",
   description:
-    "Play thousands of free browser games instantly at EraOGames - the ultimate Era of Games. Enjoy classic OG era games, HTML5 puzzle, racing, action & arcade games. No downloads, no installs, pure instant fun!",
-  keywords: "EraOGames, OG Era Games, Era of Games, free online games, HTML5 games, play free games, browser games, instant play games, retro games, classic games portal, play games online, free browser games",
+    "Browse free online games and play in your browser. Discover puzzle, action, racing, arcade, adventure, sports and multiplayer games without installing anything.",
+  keywords: [
+    "EraOGames",
+    "free online games",
+    "play games online",
+    "free browser games",
+    "online games no download",
+    "online puzzle games",
+    "online racing games",
+    "free arcade games",
+    "free action games",
+    "free adventure games",
+    "free sports games",
+    "free multiplayer games",
+  ],
   metadataBase: new URL("https://eraogames.vercel.app"),
   openGraph: {
-    title: "EraOGames - Play Free Online Games | OG Era Games & Era of Games",
+    title: "EraOGames | Free Online Games to Play in Your Browser",
     description:
-      "Play thousands of free browser games instantly at EraOGames - the ultimate Era of Games. Enjoy classic OG era games, HTML5 puzzle, racing, action & arcade games. No downloads, no installs, pure instant fun!",
+      "Browse free online games and play in your browser. Discover puzzle, action, racing, arcade, adventure, sports and multiplayer games without installing anything.",
     url: "https://eraogames.vercel.app/",
     siteName: "EraOGames",
     images: [
@@ -21,7 +34,7 @@ export const metadata: Metadata = {
         url: "/ogimage.jpg",
         width: 1200,
         height: 630,
-        alt: "EraOGames - Play Free Online Games | OG Era Games & Era of Games",
+        alt: "EraOGames — free online browser games",
       },
     ],
     locale: "en_US",
@@ -29,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EraOGames - Play Free Online Games | OG Era Games & Era of Games",
+    title: "EraOGames | Free Online Browser Games",
     description:
-      "Play thousands of free browser games instantly at EraOGames - the ultimate Era of Games. Enjoy classic OG era games, HTML5 puzzle, racing, action & arcade games. No downloads, no installs, pure instant fun!",
+      "Browse free puzzle, action, racing and arcade games and play in your browser.",
     images: ["/ogimage.jpg"],
   },
   icons: {
@@ -63,7 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "EraOGames",
-    "alternateName": ["OG Era Games", "Era of Games"],
     "url": "https://eraogames.vercel.app",
     "potentialAction": {
       "@type": "SearchAction",
@@ -76,18 +88,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "EraOGames",
-    "alternateName": ["OG Era Games", "Era of Games"],
     "url": "https://eraogames.vercel.app",
-    "description": "Play thousands of free browser games instantly. No downloads, no installations. Premium browser-based gaming on any device.",
-    "foundingDate": "2025",
+    "description": "A directory of free online games that can be played in a web browser.",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "support@eraogames.com",
       "contactType": "customer support"
     },
-    "sameAs": [
-      "https://twitter.com/eraogames"
-    ]
   };
 
   return (
@@ -152,8 +159,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <Navbar />
-        <main className="flex-1 pt-16 md:pt-20">{children}</main>
+        <a
+          href="#main-content"
+          className="sr-only z-[60] rounded-md bg-white px-4 py-2 text-slate-900 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <main id="main-content" className="flex-1 pt-16 md:pt-20">{children}</main>
         <Footer />
+        <Script
+          id="adsterra-social-bar"
+          src="https://bauval.org/14/289297ab7400eda85b9a4d4e2ee30f9c"
+          data-cfasync="false"
+          strategy="lazyOnload"
+        />
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2183588307448884"

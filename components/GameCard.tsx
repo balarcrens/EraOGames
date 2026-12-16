@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { Game } from "@/types";
-import { Play, Eye, ThumbsUp, Heart, ArrowRight } from "lucide-react";
+import { Play, Eye, Star, Heart, ArrowRight } from "lucide-react";
 
 interface GameCardProps {
   game: Game;
@@ -61,6 +61,8 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
           <img
             src={game.thumbnail}
             alt={game.title}
+            width={480}
+            height={360}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             loading="lazy"
           />
@@ -76,7 +78,7 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
             {index === 0 ? (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[8px] font-extrabold uppercase bg-red-500 text-white rounded shadow-sm leading-none tracking-wider">
                 <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-                HOT
+                Most played
               </span>
             ) : (
               <span className="px-2 py-0.5 text-[8px] font-bold uppercase bg-black/60 text-slate-200 border border-slate-800 rounded backdrop-blur-sm">
@@ -94,7 +96,7 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
           <p className="text-[10px] text-slate-500 dark:text-slate-450 font-bold mt-1 uppercase tracking-wider flex items-center gap-1.5">
             <span>{game.category}</span>
             <span className="text-slate-300 dark:text-slate-700">•</span>
-            <span>{game.plays.toLocaleString()} Plays</span>
+            <span>{new Intl.NumberFormat("en-US").format(game.plays)} listed plays</span>
           </p>
         </div>
       </Link>
@@ -115,6 +117,8 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
             <img
               src={game.thumbnail}
               alt={game.title}
+              width={480}
+              height={360}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
             />
@@ -173,6 +177,8 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
         <img
           src={game.thumbnail}
           alt={game.title}
+          width={480}
+          height={360}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
@@ -212,12 +218,14 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
       <Link
         href={`/game/${game.slug}`}
         className={`w-full h-full block group relative overflow-hidden bg-white dark:bg-[#0C0F17] shadow-premium border border-slate-200 dark:border-slate-900/60 transition-all duration-500 ease-out hover:scale-[1.03] hover:-translate-y-1.5 ${getHoverBorderClass()}`}
-        aria-label={`Play free game: ${game.title}`}
+        aria-label={`Play ${game.title}. Listed rating: ${game.rating.toFixed(1)} out of 5`}
       >
         <div className="absolute inset-0 w-full h-full">
           <img
             src={game.thumbnail}
             alt={game.title}
+            width={480}
+            height={360}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             loading="lazy"
           />
@@ -239,10 +247,10 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
           </span>
         </div>
 
-        {/* Likes Match Rating */}
+        {/* Catalogue-listed rating */}
         <div className="absolute top-3 right-3 flex items-center gap-0.5 px-2 py-0.5 bg-emerald-500 text-white text-[8px] font-bold rounded tracking-wide pointer-events-none shadow-sm z-10">
-          <ThumbsUp className="w-2.5 h-2.5 fill-current shrink-0" />
-          <span>{Math.round((game.rating / 5) * 100)}%</span>
+          <Star className="w-2.5 h-2.5 fill-current shrink-0" />
+          <span>{game.rating.toFixed(1)}</span>
         </div>
 
         {/* Bottom text */}
@@ -252,7 +260,7 @@ export default function GameCard({ game, variant = "overlay", index = 0 }: GameC
           </h3>
           <div className="flex items-center gap-1 mt-1 text-[9px] text-slate-400 font-medium uppercase tracking-wider">
             <Eye className="w-3 h-3 shrink-0" />
-            <span>{game.plays.toLocaleString()} plays</span>
+            <span>{new Intl.NumberFormat("en-US").format(game.plays)} listed plays</span>
           </div>
         </div>
       </Link>

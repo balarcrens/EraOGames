@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
-import { BookOpen, Home, ChevronRight, Calendar, Clock, User } from "lucide-react";
+import { BookOpen, Home, ChevronRight, Clock, User } from "lucide-react";
 
 export const metadata = {
   title: "EraOGames Blog - Gaming Guides, Tips, and Industry Insights",
-  description: "Read the latest articles about browser gaming, game guides, tips, industry insights, and more from the EraOGames editorial team.",
+  description: "Read practical guides about free browser games, game categories, troubleshooting, and online play from EraOGames.",
   alternates: {
     canonical: "/blog/",
   },
@@ -30,7 +30,7 @@ export default function BlogIndexPage() {
           EraOGames Blog
         </h1>
         <p className="text-base text-slate-500 dark:text-slate-400 mt-4 max-w-2xl mx-auto font-medium">
-          Gaming guides, tips, industry insights, and everything you need to know about browser gaming.
+          Practical guides for finding, playing, and troubleshooting free online browser games.
         </p>
       </div>
 
@@ -55,10 +55,6 @@ export default function BlogIndexPage() {
                 {post.excerpt}
               </p>
               <div className="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/80 pt-4 mt-auto">
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3 h-3" />
-                  {post.date}
-                </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3 h-3" />
                   {post.readTime}

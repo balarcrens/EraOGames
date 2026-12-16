@@ -2,8 +2,8 @@ import Link from "next/link";
 import { FileText, Home, Gamepad2, AlertTriangle, Mail } from "lucide-react";
 
 export const metadata = {
-  title: "Terms of Service - EraOGames | OG Era Games & Era of Games",
-  description: "Read the Terms of Service for EraOGames. Learn about our guidelines, rules, and licensing for playing HTML5 games.",
+  title: "Terms of Service | EraOGames",
+  description: "Read the rules for using EraOGames, including how third-party games and advertising are provided.",
   alternates: {
     canonical: "/terms/",
   },
@@ -38,7 +38,7 @@ export default function TermsPage() {
           <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-5 font-bold uppercase tracking-widest">
-          Last updated: June 12, 2026
+          Last updated: December 16, 2026
         </p>
       </div>
 
@@ -60,8 +60,8 @@ export default function TermsPage() {
           </p>
           <ul className="list-none pl-1 space-y-3">
             {[
-              { title: "Block & Extract", desc: "Attempt to reverse-engineer, modify, or block components of the site or game embeds." },
-              { title: "Automated scripts", desc: "Use bots, scrapers, or automated tools to access the portal." },
+              { title: "Misuse", desc: "Attempt unauthorized access or disrupt the site or its services." },
+              { title: "Automated abuse", desc: "Use bots or scripts in a way that disrupts the service or violates applicable law." },
               { title: "Provider compliance", desc: "Violate the terms of any third-party embedded game providers." }
             ].map((item, idx) => (
               <li key={idx} className="flex gap-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
@@ -81,7 +81,7 @@ export default function TermsPage() {
             <span>2. Embedded Content & Iframe Policy</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            Games displayed on EraOGames are hosted on external servers via HTML5 iframe embeds. We do not own, develop, or license these files directly unless specifically noted. We are not responsible for any performance lag, advertisements, or cookies served by external hosts.
+            Games are hosted by third parties. Advertising scripts and sponsored links may also send you to external services. We do not control the availability, content, data practices, or advertisements of these providers; review their terms and privacy information before using them.
           </p>
         </div>
 

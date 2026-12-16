@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Gamepad2, Star, Home } from "lucide-react";
 
 export const metadata = {
-  title: "About Us - EraOGames | OG Era Games & Era of Games",
-  description: "Learn about EraOGames — our mission to revive classic browser gaming and provide the best free games portal.",
+  title: "About EraOGames | Free Online Browser Games",
+  description: "Learn how EraOGames helps players browse free online games and open third-party games in their browser.",
   alternates: {
     canonical: "/about/",
   },
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <span className="absolute -bottom-1.5 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-base text-slate-500 dark:text-slate-400 mt-4 max-w-lg mx-auto font-medium">
-          Making online gaming free, responsive, instant, and high-fidelity for everyone.
+          A simple way to discover games you can open in your browser.
         </p>
       </div>
 
@@ -44,10 +44,10 @@ export default function AboutPage() {
             <span>Our Gaming Vision</span>
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-4">
-            EraOGames started with a simple goal: we were tired of endless installation bars, massive updates, and portals cluttered with intrusive ads. We wanted something simple: a cozy, responsive, and gorgeous space where anyone could jump in and play classic and trending games instantly in the browser. We represent the absolute golden era of browser gaming—a true Era of Games.
+            EraOGames is a browser-based games directory. It helps players browse titles by category and open games without installing a separate launcher. Game files are hosted by third-party providers, so availability, controls, and game features can vary by title.
           </p>
           <p className="text-sm md:text-base leading-relaxed">
-            What started as a hobby project between two developers has grown into a portal visited by thousands of gamers daily. Even as we add more games, our core philosophy remains unchanged: keep it simple, keep it fast, and keep it polished!
+            The catalogue includes puzzle, action, arcade, adventure, racing, sports, and multiplayer games. Favorites and recently played titles are saved in your browser so you can return to them on the same device.
           </p>
         </section>
 
@@ -60,13 +60,13 @@ export default function AboutPage() {
               color: "border-slate-200 dark:border-slate-800",
             },
             {
-              title: "Modern Interface",
-              desc: "Custom-made interfaces featuring geometric grids, dark mode support, and clean typography.",
+              title: "Made for Browsing",
+              desc: "Browse the catalogue, search for a title, or explore games by category.",
               color: "border-slate-200 dark:border-slate-800",
             },
             {
-              title: "Curated Collection",
-              desc: "Handpicked, fast-loading, highly-rated games across seven popular categories.",
+              title: "Third-Party Games",
+              desc: "Games are hosted by their publishers and may have different controls, requirements, and availability.",
               color: "border-slate-200 dark:border-slate-800",
             },
           ].map((item, i) => (
@@ -84,44 +84,16 @@ export default function AboutPage() {
           ))}
         </div>
 
-        {/* Team Section */}
         <section
           className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 shadow-premium p-6 md:p-8 rounded-2xl"
         >
           <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
             <Gamepad2 className="w-5 h-5 text-violet-500" />
-            <span>The Developer Squad</span>
+            <span>How to Get Help</span>
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[
-              {
-                name: "Alex",
-                role: "Chief UI Designer",
-                quote: "\"If a layout isn't fully responsive and stunning at first glance, it isn't finished!\"",
-              },
-              {
-                name: "Jordan",
-                role: "Lead Systems Engineer",
-                quote: "\"Smooth loops, low latency, and zero installation hassles are my jam.\"",
-              },
-            ].map((member, i) => (
-              <div
-                key={i}
-                className="p-5 border border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#0d121c] rounded-xl hover:shadow-md transition-all"
-              >
-                <div className="w-11 h-11 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center font-display font-bold text-lg mb-3 shadow-sm text-indigo-500">
-                  {member.name.charAt(0)}
-                </div>
-                <h3 className="font-display font-bold text-base text-slate-800 dark:text-white">{member.name}</h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-2">
-                  {member.role}
-                </p>
-                <p className="text-xs italic text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                  {member.quote}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm leading-relaxed">
+            If a game does not load or you have a question about the site, visit our <Link href="/support" className="text-indigo-600 dark:text-indigo-400 hover:underline">Support page</Link> or <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 hover:underline">contact us</Link>. For issues inside a game, the publisher may be able to provide more specific help.
+          </p>
         </section>
 
         {/* Call to Action */}

@@ -222,7 +222,7 @@ export default function CategoryPage({ params }: { params: { name: string } }) {
           <div className="space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-500" />
-              <span>Cognitive & Psychological Benefits of {currentName} Games</span>
+              <span>What to Expect from {currentName} Games</span>
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {details.genreBenefits.map((b, i) => (

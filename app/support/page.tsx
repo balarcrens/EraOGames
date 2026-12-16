@@ -3,7 +3,7 @@ import { LifeBuoy, Mail, MessageSquare, AlertCircle, Home, CheckCircle2 } from "
 
 export const metadata = {
   title: "Support Portal & Help Center - EraOGames",
-  description: "Get technical support, troubleshoot game issues, or submit feedback to the EraOGames team.",
+  description: "Get troubleshooting tips for browser games hosted by third parties or contact EraOGames.",
   alternates: {
     canonical: "/support/",
   },
@@ -29,7 +29,7 @@ export default function SupportPage() {
           EraOGames Support Center
         </h1>
         <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto font-medium">
-          Having trouble loading a game or need help with browser settings? We are here to assist you.
+          Try these basic checks if a game does not load. Game content is provided by third parties, so support and compatibility can vary.
         </p>
       </div>
 
@@ -43,15 +43,15 @@ export default function SupportPage() {
           <div className="grid md:grid-cols-3 gap-4">
             <div className="p-4 bg-slate-50 dark:bg-[#0c1020]/40 border border-slate-200 dark:border-slate-800/80 rounded-xl space-y-2">
               <span className="text-xs font-bold text-indigo-600 dark:text-violet-400 uppercase">Step 1: Reload Cabinet</span>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Click the &quot;Reload Cabinet&quot; button located right above the game iframe to reset WebGL assets.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Use the Reload button above the game frame to retry loading the embedded game.</p>
             </div>
             <div className="p-4 bg-slate-50 dark:bg-[#0c1020]/40 border border-slate-200 dark:border-slate-800/80 rounded-xl space-y-2">
               <span className="text-xs font-bold text-indigo-600 dark:text-violet-400 uppercase">Step 2: Clear Extra Tabs</span>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Closing background video streams or heavy browser tabs frees up RAM for smooth 60 FPS play.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Closing other tabs may free up memory, but game performance also depends on your device and the game provider.</p>
             </div>
             <div className="p-4 bg-slate-50 dark:bg-[#0c1020]/40 border border-slate-200 dark:border-slate-800/80 rounded-xl space-y-2">
               <span className="text-xs font-bold text-indigo-600 dark:text-violet-400 uppercase">Step 3: Update Browser</span>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Ensure Google Chrome, Firefox, or Safari is updated to support the latest WebGL shaders.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Update your browser and retry. Device and browser support depend on the individual game.</p>
             </div>
           </div>
         </section>
@@ -61,7 +61,7 @@ export default function SupportPage() {
           <div className="space-y-2">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Still Need Assistance?</h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Our technical support team responds within 24 hours to all game reports and user inquiries.
+              Response times vary. For issues inside a game, the publisher may have more detailed support information.
             </p>
           </div>
           <Link

@@ -3,7 +3,7 @@ import { ShieldAlert, FileText, CheckCircle2, Home } from "lucide-react";
 
 export const metadata = {
   title: "Content & Safety Policy - EraOGames",
-  description: "Learn about EraOGames' content safety policies, age suitability ratings, and editorial guidelines.",
+  description: "Learn how to report concerns about third-party games and advertising on EraOGames.",
   alternates: {
     canonical: "/content-policy/",
   },
@@ -29,7 +29,7 @@ export default function ContentPolicyPage() {
           Content & Safety Policy
         </h1>
         <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto font-medium">
-          EraOGames is committed to providing a safe, respectful, and family-friendly web gaming environment.
+          Game content and advertisements may come from third-party providers. This page explains how to report material that concerns you.
         </p>
       </div>
 
@@ -37,14 +37,14 @@ export default function ContentPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">1. Core Content Principles</h2>
           <p className="text-slate-600 dark:text-slate-300">
-            EraOGames hosts online browser games designed to be enjoyable, engaging, and accessible to users worldwide. We carefully vet all games before publishing to ensure they comply with our safety guidelines and relevant digital content laws.
+            EraOGames lists games hosted by third parties. We do not claim that every game or advertisement has been individually reviewed, and we cannot guarantee that all external content is suitable for every audience.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">2. Prohibited Content</h2>
           <p className="text-slate-600 dark:text-slate-300">
-            We maintain zero tolerance for games or interactive elements that contain:
+            We do not want listings that promote:
           </p>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <li className="flex items-start gap-2">
@@ -69,14 +69,14 @@ export default function ContentPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">3. Family & Child Protection</h2>
           <p className="text-slate-600 dark:text-slate-300">
-            We comply with COPPA (Children&apos;s Online Privacy Protection Act) standards. Our platform does not collect personal identifiers, emails, or location data from children. Games tagged as kid-friendly are specifically evaluated for simple controls and positive themes.
+            EraOGames does not assign age ratings or guarantee that games or third-party advertisements are appropriate for children. Parents and caregivers should review external content and supervise children. Third-party providers have their own data practices; see our <Link href="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">4. Game Reporting & Takedowns</h2>
           <p className="text-slate-600 dark:text-slate-300">
-            If you encounter a game on EraOGames that you believe violates our Content & Safety Policy, please report it immediately using the &quot;Report Game&quot; button on the game page or contact our support team at <strong className="text-indigo-600 dark:text-violet-400">support@eraogames.com</strong>.
+            If a game or advertisement appears broken or inappropriate, send us the page URL and a brief description through our <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 hover:underline">Contact page</Link>. We can review the listing and take appropriate action.
           </p>
         </section>
       </div>

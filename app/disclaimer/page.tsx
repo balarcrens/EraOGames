@@ -2,8 +2,8 @@ import Link from "next/link";
 import { AlertTriangle, Home, FileText, Shield, ExternalLink } from "lucide-react";
 
 export const metadata = {
-  title: "Disclaimer - EraOGames | OG Era Games & Era of Games",
-  description: "EraOGames disclaimer. Important information about third-party content, game providers, affiliate links, and limitation of liability.",
+  title: "Disclaimer | EraOGames",
+  description: "Information about third-party games, advertising, sponsored links, and external websites on EraOGames.",
   alternates: {
     canonical: "/disclaimer/",
   },
@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
           <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" />
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-5 font-bold uppercase tracking-widest">
-          Last updated: June 12, 2026
+          Last updated: December 16, 2026
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function DisclaimerPage() {
             <span>1. Third-Party Content</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
-            EraOGames embeds HTML5 games from third-party distribution platforms such as GameDistribution, CrazyGames, and other providers. We do not develop, host, or control the content of these games. The game providers are solely responsible for their content, functionality, and any data collection practices.
+            EraOGames embeds games from third-party providers and displays advertising from external services. We do not develop or control game or ad content, external links, availability, or provider data practices. Sponsored links are labeled where they appear.
           </p>
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
             We make no warranty that game content is accurate, complete, or current. If you encounter any issues with a specific game, please contact the game provider directly.

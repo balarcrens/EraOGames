@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   if (!game) return { title: "Game Not Found - EraOGames" };
 
   const content = generateRichGameContent(game);
-  const metaDesc = `${game.title} - Play free online in your browser. ${content.overview[0]} 100% free instant WebGL play on EraOGames.`;
+  const metaDesc = `${game.title} is a free online ${game.category.toLowerCase()} game. Play in your browser. ${content.sanitizedDescription}`;
 
   return {
     title: `${game.title} - Play Free Online Game | EraOGames`,
@@ -48,30 +48,12 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
   // SoftwareApplication / VideoGame Schema
   const gameSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "VideoGame",
     "name": game.title,
     "description": richContent.overview[0],
     "image": game.thumbnail,
-    "operatingSystem": "Any browser (Windows, macOS, Linux, iOS, Android)",
-    "applicationCategory": "GameApplication",
     "genre": game.category,
-    "author": {
-      "@type": "Organization",
-      "name": richContent.developer,
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": game.rating.toString(),
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": Math.max(10, Math.round(game.plays * 0.02)).toString(),
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "category": "Free",
-    },
+    "url": `https://eraogames.vercel.app/game/${game.slug}/`,
   };
 
   // FAQ Schema

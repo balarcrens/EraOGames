@@ -1,166 +1,105 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Gamepad2, Share2, Mail, Globe } from "lucide-react";
+import { Share2 } from "lucide-react";
+
+const linkGroups = [
+  {
+    title: "Explore",
+    links: [
+      { label: "All games", href: "/games" },
+      { label: "Categories", href: "/category/all" },
+      { label: "Popular games", href: "/games?sortBy=popular" },
+      { label: "Gaming blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "EraOGames",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Support", href: "/support" },
+    ],
+  },
+  {
+    title: "Policies",
+    links: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Cookies", href: "/cookies" },
+      { label: "Terms", href: "/terms" },
+      { label: "DMCA", href: "/dmca" },
+      { label: "Disclaimer", href: "/disclaimer" },
+      { label: "Content policy", href: "/content-policy" },
+      { label: "Editorial policy", href: "/editorial-policy" },
+      { label: "Game listing information", href: "/how-we-review-games" },
+    ],
+  },
+];
 
 export default function Footer() {
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Newsletter submit stub
-    alert("Thanks for subscribing to EraOGames newsletter!");
+  const [shareMessage, setShareMessage] = useState("");
+
+  const copySiteLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/`);
+      setShareMessage("Website link copied.");
+    } catch {
+      setShareMessage("Couldn’t copy the link. Copy it from your browser’s address bar.");
+    }
   };
 
   return (
-    <footer className="relative border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-[#05070c] overflow-hidden transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="py-12 md:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
-            {/* Column 1: Logo & description (Takes 5 cols on lg) */}
-            <div className="animate-fade-in-up lg:col-span-5 space-y-5 text-left">
-              <Link
-                href="/"
-                className="flex items-center gap-2 group w-fit"
-                aria-label="EraOGames Footer Logo"
-              >
-                <span className="text-xl font-display font-extrabold tracking-wider text-slate-900 dark:text-white">
-                  Era<span className="text-gradient-purple">OG</span>ames
-                </span>
-              </Link>
-
-              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-                The ultimate destination for premium browser-based gaming. Experience innovation, speed, and fun without boundaries.
-              </p>
-
-              {/* Social sharing links */}
-              <div className="flex items-center gap-3.5 pt-2">
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(139,92,246,0.2)]"
-                  aria-label="Twitter social profile"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://github.com"
-                  target="blank"
-                  rel="noreferrer"
-                  className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(139,92,246,0.2)]"
-                  aria-label="Github profile"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                  </svg>
-                </a>
-                <button
-                  className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(139,92,246,0.2)]"
-                  aria-label="Share site link"
-                >
-                  <Share2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Column 2: Navigation Links (Takes 2 cols on lg) */}
-            <div className="animate-fade-in-up animate-delay-100 lg:col-span-2 text-left">
-              <h3 className="text-sm font-sans font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-                Navigation
-              </h3>
-              <ul className="space-y-3">
-                {[
-                  { label: "Home", href: "/" },
-                  { label: "Categories", href: "/category/all" },
-                  { label: "New Games", href: "/games?sortBy=new" },
-                ].map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 font-medium"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-              {/* Column 3: Company Support (Takes 2 cols on lg) */}
-            <div className="animate-fade-in-up animate-delay-200 lg:col-span-2 text-left">
-              <h3 className="text-sm font-sans font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-                Company & Trust
-              </h3>
-              <ul className="space-y-2.5 text-xs">
-                {[
-                  { label: "About Us", href: "/about" },
-                  { label: "Contact", href: "/contact" },
-                  { label: "How We Review", href: "/how-we-review-games" },
-                  { label: "Content Policy", href: "/content-policy" },
-                  { label: "Editorial Policy", href: "/editorial-policy" },
-                  { label: "FAQ Center", href: "/faq" },
-                  { label: "Support Portal", href: "/support" },
-                  { label: "Gaming Blog", href: "/blog" },
-                ].map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 font-medium"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 4: Newsletter Subscriber Form (Takes 3 cols on lg) */}
-            <div className="animate-fade-in-up animate-delay-300 lg:col-span-3 text-left">
-              <h3 className="text-sm font-sans font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-                Newsletter
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4 font-medium">
-                Get notified about new WebGL game releases and strategy guides!
-              </p>
-
-              <form onSubmit={handleSubscribe} className="flex gap-2 items-stretch">
-                <div className="relative flex-1">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
-                    <input
-                      type="email"
-                      required
-                      placeholder="Email address"
-                      className="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-lg text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition-all duration-200"
-                    />
-                </div>
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-lg text-xs font-bold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] uppercase tracking-wider whitespace-nowrap"
-                >
-                  Join
-                </button>
-              </form>
-            </div>
+    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#080b12]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="max-w-sm">
+            <Link
+              href="/"
+              className="inline-flex rounded-sm text-lg font-bold tracking-tight text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 dark:text-white"
+            >
+              EraOGames
+            </Link>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+              Browse free online games by category and play in your browser. Game experiences are provided by their respective publishers.
+            </p>
+            <button
+              type="button"
+              onClick={copySiteLink}
+              className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+              aria-label="Copy EraOGames website link"
+            >
+              <Share2 aria-hidden="true" className="h-4 w-4" />
+              Share this site
+            </button>
+            <p className="mt-2 min-h-5 text-sm text-slate-600 dark:text-slate-400" role="status" aria-live="polite">
+              {shareMessage}
+            </p>
           </div>
+
+          {linkGroups.map((group) => (
+            <nav key={group.title} aria-label={`${group.title} links`}>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{group.title}</h2>
+              <ul className="mt-4 space-y-3">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-slate-600 transition-colors hover:text-indigo-600 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Bottom Bar: Copyright & TOS/Privacy */}
-        <div className="animate-fade-in animate-delay-400 border-t border-slate-200 dark:border-slate-900/80 py-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-slate-400 dark:text-slate-500">
-              &copy; {new Date().getFullYear()} EraOGames. All rights reserved. Instant Browser Gaming Platform.
-            </p>
-            <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
-              <Link href="/privacy" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</Link>
-              <Link href="/cookies" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Cookies Policy</Link>
-              <Link href="/dmca" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">DMCA</Link>
-              <Link href="/disclaimer" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Disclaimer</Link>
-              <Link href="/content-policy" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Content Policy</Link>
-              <Link href="/how-we-review-games" className="text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Review Policy</Link>
-            </div>
-          </div>
+        <div className="flex flex-col gap-2 border-t border-slate-200 py-5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} EraOGames</p>
+          <p>Free online games to play in your browser.</p>
         </div>
       </div>
     </footer>

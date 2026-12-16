@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, useEffect, useMemo } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import type { Game, GameCategory } from "@/types";
 import type { GeneratedGameContent } from "@/data/gameContentGenerator";
 import GameGrid from "@/components/GameGrid";
@@ -10,13 +11,10 @@ import {
   ChevronRight,
   Eye,
   Gamepad2,
-  ThumbsUp,
-  ThumbsDown,
   BookOpen,
   Keyboard,
   HelpCircle,
   ChevronDown,
-  Check,
   Swords,
   Car,
   Brain,
@@ -37,8 +35,6 @@ import {
   Heart,
   CheckCircle2,
   AlertTriangle,
-  XCircle,
-  Info
 } from "lucide-react";
 
 const detailIconMap: Record<GameCategory, React.ComponentType<{ className?: string }>> = {
@@ -69,6 +65,10 @@ export default function GameDetailClient({ game, richContent, related, suggested
   const [newReviewName, setNewReviewName] = useState("");
   const [newReviewText, setNewReviewText] = useState("");
   const [newReviewRating, setNewReviewRating] = useState(5);
+
+  useEffect(() => {
+    setActiveTab("overview");
+  }, [game.slug]);
   
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isTheaterMode, setIsTheaterMode] = useState(false);
@@ -114,31 +114,7 @@ export default function GameDetailClient({ game, richContent, related, suggested
   useEffect(() => {
     try {
       const stored = localStorage.getItem(`eraogames_reviews_${game.slug}`);
-      if (stored) {
-        setReviewsList(JSON.parse(stored));
-      } else {
-        const defaults = [
-          {
-            name: "ArcadeMaster_99",
-            rating: 5,
-            text: `Outstanding browser performance! ${game.title} runs smoothly at 60 FPS without lag. Deep strategy and great graphics!`,
-            date: "July 12, 2026",
-          },
-          {
-            name: "PixelGamer_X",
-            rating: 5,
-            text: `Recommending this for anyone who loves the ${game.category} genre. Responsive controls on mobile touchscreen as well.`,
-            date: "June 29, 2026",
-          },
-          {
-            name: "TacticalChaser",
-            rating: 4,
-            text: `Very enjoyable! The progressive level difficulty keeps it interesting session after session.`,
-            date: "June 18, 2026",
-          },
-        ];
-        setReviewsList(defaults);
-      }
+      setReviewsList(stored ? JSON.parse(stored) : []);
     } catch (_) {}
   }, [game.slug]);
 
@@ -160,45 +136,6 @@ export default function GameDetailClient({ game, richContent, related, suggested
     setNewReviewText("");
     setNewReviewRating(5);
   };
-
-  // Upvote / Downvote logic
-  const initialLikes = useMemo(() => {
-    const reviews = Math.max(10, Math.round(game.plays * 0.03));
-    const ratio = game.rating / 5;
-    return Math.round(reviews * ratio);
-  }, [game.plays, game.rating]);
-
-  const initialDislikes = useMemo(() => {
-    const reviews = Math.max(10, Math.round(game.plays * 0.03));
-    const ratio = game.rating / 5;
-    return reviews - Math.round(reviews * ratio);
-  }, [game.plays, game.rating]);
-
-  const [userVote, setUserVote] = useState<"up" | "down" | null>(null);
-
-  useEffect(() => {
-    try {
-      const vote = localStorage.getItem(`eraogames_vote_${game.slug}`);
-      if (vote === "up" || vote === "down") {
-        setUserVote(vote);
-      }
-    } catch (_) {}
-  }, [game.slug]);
-
-  const handleVote = (type: "up" | "down") => {
-    try {
-      if (userVote === type) {
-        localStorage.removeItem(`eraogames_vote_${game.slug}`);
-        setUserVote(null);
-      } else {
-        localStorage.setItem(`eraogames_vote_${game.slug}`, type);
-        setUserVote(type);
-      }
-    } catch (_) {}
-  };
-
-  const likesCount = initialLikes + (userVote === "up" ? 1 : 0);
-  const dislikesCount = initialDislikes + (userVote === "down" ? 1 : 0);
 
   // Fullscreen handlers
   useEffect(() => {
@@ -259,6 +196,24 @@ export default function GameDetailClient({ game, richContent, related, suggested
   };
 
   const CategoryIcon = detailIconMap[game.category];
+  const detailTabs: {
+    id: "overview" | "controls" | "strategy" | "specs" | "reviews";
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: "overview", label: "Overview", icon: Gamepad2 },
+    ...(richContent.desktopControls.length || richContent.mobileControls.length
+      ? [{ id: "controls" as const, label: "Controls", icon: Keyboard }]
+      : []),
+    ...(richContent.winningStrategies.length ||
+    richContent.beginnerTips.length ||
+    richContent.advancedTips.length ||
+    richContent.commonMistakes.length
+      ? [{ id: "strategy" as const, label: "Tips", icon: Trophy }]
+      : []),
+    { id: "specs", label: "Game details", icon: Laptop },
+    { id: "reviews", label: `Your notes (${reviewsList.length})`, icon: MessageSquare },
+  ];
 
   return (
     <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 font-sans text-slate-800 dark:text-slate-100">
@@ -301,31 +256,12 @@ export default function GameDetailClient({ game, richContent, related, suggested
                 {CategoryIcon && <CategoryIcon className="w-3.5 h-3.5" />}
                 <span>{game.category}</span>
               </Link>
-              <button
-                onClick={() => handleVote("up")}
-                className={`flex items-center gap-1 px-2.5 py-0.5 border rounded-lg transition-colors ${
-                  userVote === "up"
-                    ? "bg-emerald-500 text-white border-emerald-600"
-                    : "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/50"
-                }`}
-              >
-                <ThumbsUp className="w-3.5 h-3.5 fill-current" />
-                <span>{likesCount.toLocaleString()}</span>
-              </button>
-              <button
-                onClick={() => handleVote("down")}
-                className={`flex items-center gap-1 px-2.5 py-0.5 border rounded-lg transition-colors ${
-                  userVote === "down"
-                    ? "bg-red-500 text-white border-red-600"
-                    : "text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800/50"
-                }`}
-              >
-                <ThumbsDown className="w-3.5 h-3.5 fill-current" />
-                <span>{dislikesCount.toLocaleString()}</span>
-              </button>
+              <span className="text-slate-500 dark:text-slate-400">
+                Listed rating: {game.rating.toFixed(1)} / 5
+              </span>
               <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <Eye className="w-4 h-4" />
-                <span>{game.plays.toLocaleString()} plays</span>
+                <span>{game.plays.toLocaleString()} listed plays</span>
               </span>
             </div>
           </div>
@@ -411,14 +347,14 @@ export default function GameDetailClient({ game, richContent, related, suggested
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-emerald-400 font-bold uppercase tracking-wider">
-                      {isPortrait ? "PORTRAIT MODE" : "WEBGL CANVAS READY"}
+                      {isPortrait ? "PORTRAIT MODE" : "BROWSER GAME"}
                     </span>
                   </div>
                   <div className="font-display font-extrabold text-slate-200 tracking-widest uppercase truncate max-w-[180px] sm:max-w-none">
                     ERA-OG CABINET: {game.title}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-amber-400 font-bold">★ {game.rating.toFixed(1)}</span>
+                    <span className="text-amber-400 font-bold">Listed ★ {game.rating.toFixed(1)}</span>
                   </div>
                 </div>
               )}
@@ -451,10 +387,10 @@ export default function GameDetailClient({ game, richContent, related, suggested
                       </div>
                       <div className="space-y-1">
                         <h3 className="text-base font-display font-bold text-slate-200 tracking-wide uppercase">
-                          Booting {game.title}...
+                          Loading {game.title}…
                         </h3>
                         <p className="text-xs text-slate-400 font-mono">
-                          INITIALIZING GAMEPIX WEBGL SANDBOX
+                          LOADING GAME CONTENT
                         </p>
                       </div>
                     </div>
@@ -486,15 +422,39 @@ export default function GameDetailClient({ game, richContent, related, suggested
     );
   })()}
 
+      <aside
+        aria-label="Advertisement"
+        className="mx-auto mb-8 flex max-w-5xl flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-[#121824] sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <p className="font-semibold text-slate-900 dark:text-white">Advertisement</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">
+            Sponsored link opens an external website.
+          </p>
+        </div>
+        <a
+          href="https://araplhn.org/4/95834b1e5fed763a31de5bcfa9c09155"
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          className="inline-flex min-h-10 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Visit sponsor
+        </a>
+        <Script
+          id="adsterra-popunder-native"
+          src="https://abscloud.org/1/6ff77b1bc334d70d3abe793b302c5fe6"
+          data-cfasync="false"
+          strategy="lazyOnload"
+        />
+      </aside>
+
       {/* Quick Specs Cards Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-8">
+      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: "Developer", value: richContent.developer },
           { label: "Category", value: game.category },
-          { label: "Release", value: richContent.releaseYear },
-          { label: "Technology", value: richContent.technology },
-          { label: "Suitable Age", value: richContent.suitableAge },
-          { label: "Difficulty", value: richContent.difficulty },
+          { label: "Listed rating", value: `${game.rating.toFixed(1)} / 5` },
+          { label: "Listed plays", value: game.plays.toLocaleString() },
+          { label: "Tags", value: game.tags?.join(", ") || "Not listed" },
         ].map((item, i) => (
           <div
             key={i}
@@ -513,19 +473,13 @@ export default function GameDetailClient({ game, richContent, related, suggested
       {/* Tab Navigation */}
       <div className="w-full mb-8 border-b border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap -mb-px gap-2 text-xs md:text-sm font-semibold overflow-x-auto scrollbar-none">
-          {[
-            { id: "overview", label: "Game Overview & Mechanics", icon: Gamepad2 },
-            { id: "controls", label: "Controls & Layout", icon: Keyboard },
-            { id: "strategy", label: "Strategy & Pro Tips", icon: Trophy },
-            { id: "specs", label: "Pros/Cons & Technical Specs", icon: Laptop },
-            { id: "reviews", label: `Player Reviews (${reviewsList.length})`, icon: MessageSquare },
-          ].map((tab) => {
+          {detailTabs.map((tab) => {
             const TabIcon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3.5 border-b-2 font-display text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap ${
                   isActive
                     ? "border-indigo-600 dark:border-violet-500 text-indigo-600 dark:text-violet-400 font-bold"
@@ -544,8 +498,8 @@ export default function GameDetailClient({ game, richContent, related, suggested
       <div className="w-full space-y-8 mb-12">
         {/* Tab 1: Overview & Mechanics */}
         <div className={activeTab === "overview" ? "space-y-8 animate-fade-in" : "hidden"}>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 space-y-6">
+          <div className={`grid gap-6 ${richContent.features.length > 0 ? "md:grid-cols-3" : "md:grid-cols-1"}`}>
+            <div className={richContent.features.length > 0 ? "space-y-6 md:col-span-2" : "space-y-6"}>
               {/* Detailed Overview */}
               <article className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 md:p-8 rounded-2xl shadow-sm text-left">
                 <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
@@ -571,53 +525,42 @@ export default function GameDetailClient({ game, richContent, related, suggested
                   ))}
                 </div>
 
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-white mb-3">
-                  Primary Gameplay Objectives
-                </h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-                  {richContent.objectives.map((obj, i) => (
-                    <li key={i} className="flex items-start gap-2 p-2.5 bg-slate-50 dark:bg-[#0c1020]/40 rounded-xl border border-slate-150 dark:border-slate-800/60">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{obj}</span>
-                    </li>
-                  ))}
-                </ul>
+                {richContent.objectives.length > 0 && (
+                  <>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-white mb-3">
+                      Primary Gameplay Objectives
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+                      {richContent.objectives.map((obj, i) => (
+                        <li key={i} className="flex items-start gap-2 p-2.5 bg-slate-50 dark:bg-[#0c1020]/40 rounded-xl border border-slate-150 dark:border-slate-800/60">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <span>{obj}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </article>
             </div>
 
-            {/* Sidebar: Key Features & Why You'll Love It */}
-            <div className="space-y-6 text-left">
-              <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 rounded-2xl shadow-sm">
-                <h2 className="text-base md:text-lg font-display font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-500" />
-                  <span>Key Features</span>
+            {/* Publisher-supplied game tags */}
+            {richContent.features.length > 0 && (
+              <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm dark:border-slate-800 dark:bg-[#121824]">
+                <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
+                  Game tags
                 </h2>
-                <ul className="space-y-3 text-xs sm:text-sm text-slate-650 dark:text-slate-300 font-medium">
-                  {richContent.features.map((feat, index) => (
-                    <li key={index} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
+                <ul className="flex flex-wrap gap-2">
+                  {richContent.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    >
+                      {feature}
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 rounded-2xl shadow-sm">
-                <h2 className="text-base md:text-lg font-display font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                  <Heart className="w-5 h-5 text-red-500" />
-                  <span>Why You&apos;ll Love This Game</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium mb-4">
-                  {richContent.whyYouWillLoveIt}
-                </p>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                  Who Should Play
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
-                  {richContent.whoShouldPlay}
-                </p>
-              </div>
-            </div>
+              </aside>
+            )}
           </div>
         </div>
 
@@ -757,54 +700,18 @@ export default function GameDetailClient({ game, richContent, related, suggested
           <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 md:p-8 rounded-2xl shadow-sm space-y-8">
             <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
               <Laptop className="w-5 h-5 text-indigo-600 dark:text-violet-400" />
-              <span>Pros, Cons & Technical Specifications</span>
+              <span>Game Details</span>
             </h2>
 
-            {/* Pros & Cons Grid */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-5 border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50/30 dark:bg-emerald-950/20 rounded-xl space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Strengths & Highlights (Pros)</span>
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-655 dark:text-slate-300 font-medium">
-                  {richContent.pros.map((p, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-5 border border-amber-200 dark:border-amber-900/40 bg-amber-50/30 dark:bg-amber-950/20 rounded-xl space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-2">
-                  <Info className="w-4 h-4" />
-                  <span>Considerations & Challenge (Cons)</span>
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-655 dark:text-slate-300 font-medium">
-                  {richContent.cons.map((c, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <XCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                      <span>{c}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Technical Specs Table */}
             <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
               <div className="divide-y divide-slate-150 dark:divide-slate-800/80 text-xs sm:text-sm">
                 {[
-                  { label: "Application Type", val: "VideoGame (SoftwareApplication)" },
                   { label: "Game Title", val: game.title },
-                  { label: "Developer Studio", val: richContent.developer },
-                  { label: "Category & Genre", val: `${game.category} Browser Game` },
-                  { label: "Technology Stack", val: richContent.technology },
-                  { label: "Suitable Age Rating", val: richContent.suitableAge },
-                  { label: "Average Session Time", val: richContent.avgPlayTime },
-                  { label: "License & Cost", val: "Free to Play (No Download Required)" },
+                  { label: "Category", val: game.category },
+                  { label: "Listed rating", val: `${game.rating.toFixed(1)} / 5` },
+                  { label: "Listed plays", val: game.plays.toLocaleString() },
+                  { label: "Tags", val: game.tags?.join(", ") || "Not listed" },
+                  { label: "Game provider", val: "Third-party hosted" },
                 ].map((row, idx) => (
                   <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 p-3.5 hover:bg-slate-50 dark:hover:bg-slate-900/40">
                     <span className="font-bold text-slate-800 dark:text-slate-200">{row.label}</span>
@@ -821,18 +728,22 @@ export default function GameDetailClient({ game, richContent, related, suggested
           <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 p-6 md:p-8 rounded-2xl shadow-sm space-y-6">
             <h2 className="text-lg md:text-xl font-display font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
               <MessageSquare className="w-5 h-5 text-indigo-600 dark:text-violet-400" />
-              <span>Community Reviews & Player Comments</span>
+              <span>Your Notes for This Game</span>
             </h2>
 
-            {/* Post Review Form */}
             <form onSubmit={handleAddReview} className="p-5 bg-slate-50 dark:bg-[#0c1020]/40 border border-slate-200 dark:border-slate-800/80 rounded-xl space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-white">
-                Leave Your Review for {game.title}
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-white">
+                  Save a note about {game.title}
               </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Notes stay in this browser and are not shared with other players.
+                </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Gamer Handle</label>
+                    <label htmlFor="game-note-name" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">Name</label>
                   <input
+                      id="game-note-name"
+                      name="name"
                     type="text"
                     required
                     value={newReviewName}
@@ -842,16 +753,18 @@ export default function GameDetailClient({ game, richContent, related, suggested
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Rating</label>
+                  <span className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">Rating</span>
                   <div className="flex items-center gap-1 mt-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         type="button"
                         key={star}
                         onClick={() => setNewReviewRating(star)}
-                        className="focus:outline-none"
+                        className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                        aria-label={`Rate ${star} out of 5`}
+                        aria-pressed={star === newReviewRating}
                       >
-                        <Star className={`w-5 h-5 ${star <= newReviewRating ? "fill-amber-400 text-amber-400" : "text-slate-300 dark:text-slate-700"}`} />
+                        <Star aria-hidden="true" className={`w-5 h-5 ${star <= newReviewRating ? "fill-amber-400 text-amber-400" : "text-slate-300 dark:text-slate-700"}`} />
                       </button>
                     ))}
                   </div>
@@ -859,13 +772,15 @@ export default function GameDetailClient({ game, richContent, related, suggested
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Comment / Strategy Feedback</label>
+                <label htmlFor="game-note-text" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">Note</label>
                 <textarea
+                  id="game-note-text"
+                  name="note"
                   required
                   rows={3}
                   value={newReviewText}
                   onChange={(e) => setNewReviewText(e.target.value)}
-                  placeholder="Share your thoughts, strategy tips, or rating with the EraOGames community..."
+                  placeholder="Write a note for yourself…"
                   className="w-full px-3.5 py-2 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-800 dark:text-white"
                 />
               </div>
@@ -874,12 +789,16 @@ export default function GameDetailClient({ game, richContent, related, suggested
                 type="submit"
                 className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors shadow-sm"
               >
-                Post Review
+                Save Note
               </button>
             </form>
 
-            {/* List of Reviews */}
             <div className="space-y-4">
+              {reviewsList.length === 0 && (
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  You have not saved any notes for this game.
+                </p>
+              )}
               {reviewsList.map((rev, idx) => (
                 <div key={idx} className="p-4 border border-slate-200 dark:border-slate-800/80 rounded-xl space-y-2 bg-white dark:bg-[#121824]">
                   <div className="flex items-center justify-between">

@@ -10,21 +10,18 @@ export default function ContactClient() {
   const [subject, setSubject] = useState("feedback");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
 
-    setSubmitting(true);
-    // Simulate API request delay
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-      setName("");
-      setEmail("");
-      setMessage("");
-    }, 1200);
+    const body = `Name: ${name}\nEmail: ${email}\nTopic: ${subject}\n\n${message}`;
+    const query = new URLSearchParams({
+      subject: `EraOGames ${subject}`,
+      body,
+    });
+    window.location.href = `mailto:support@eraogames.com?${query.toString()}`;
+    setSubmitted(true);
   };
 
   return (
@@ -72,10 +69,10 @@ export default function ContactClient() {
           <div className="bg-white dark:bg-[#121824] p-5 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-premium">
             <h3 className="font-display font-bold text-base md:text-lg mb-4 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3 text-slate-800 dark:text-white">
               <Clock className="w-5 h-5 text-violet-500" />
-              <span>Response Time</span>
+              <span>What to Expect</span>
             </h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
-              We read every single message and report we get! Expect an email response from our support team within <span className="font-bold text-slate-700 dark:text-slate-200">24 to 48 hours</span>.
+              Submitting this form opens your default email app. We do not send or store messages through this website; response times may vary.
             </p>
           </div>
         </div>
@@ -88,9 +85,9 @@ export default function ContactClient() {
               >
                 <Star className="w-7 h-7 fill-current" />
               </div>
-              <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-2">Message Sent!</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed max-w-sm mx-auto font-medium">
-                Thank you for reaching out! Your thoughts have been pinned to our board. We&apos;ll get back to you shortly.
+              <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white mb-2">Continue in Your Email App</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed max-w-sm mx-auto font-medium" role="status" aria-live="polite">
+              Your email app should open with your message ready. Review and send it there. If it did not open, email support@eraogames.com.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -111,39 +108,48 @@ export default function ContactClient() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <label htmlFor="contact-name" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Your Name
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Pixel Player"
+                    placeholder="e.g. Pixel Player…"
                     className="sketch-input py-2.5"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <label htmlFor="contact-email" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Email Address
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="e.g. player@games.com"
+                    placeholder="e.g. player@games.com…"
                     className="sketch-input py-2.5"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label htmlFor="contact-subject" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Topic / Subject
                 </label>
                 <div className="relative">
                   <select
+                    id="contact-subject"
+                    name="subject"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800/80 rounded-xl font-sans text-sm text-slate-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40 appearance-none cursor-pointer"
@@ -160,15 +166,17 @@ export default function ContactClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label htmlFor="contact-message" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Your Message
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Type your message details here..."
+                  placeholder="Type your message…"
                   className="w-full px-4 py-3 bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 rounded-xl font-sans text-sm text-slate-800 dark:text-gray-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500 transition-colors resize-none"
                 />
               </div>
@@ -176,10 +184,9 @@ export default function ContactClient() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="sketch-btn w-full py-3.5 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="sketch-btn w-full py-3.5 hover:shadow-lg"
                 >
-                  {submitting ? "Sending message..." : "Submit Message"}
+                  Open Email App
                 </button>
               </div>
             </form>

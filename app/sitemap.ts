@@ -46,8 +46,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Individual game detail pages (Limit top games for sitemap chunk efficiency)
-  const gameRoutes = games.slice(0, 1000).map((game) => ({
+  // Include every game page; the current catalogue remains below the sitemap URL limit.
+  const gameRoutes = games.map((game) => ({
     url: `${baseUrl}/game/${game.slug}/`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

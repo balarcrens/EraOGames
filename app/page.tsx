@@ -3,21 +3,21 @@ import PremiumLobby from "@/components/PremiumLobby";
 import { games, categories } from "@/data/games";
 
 export const metadata = {
-  title: "EraOGames - Play Free Online Browser Games Instantly",
-  description: "Experience 5,000+ free online browser games on EraOGames. Action, Racing, Puzzle, Arcade, and Sports titles ready to play instantly with zero downloads.",
+  title: "Free Online Games to Play in Your Browser | EraOGames",
+  description: "Play free online puzzle, action, racing, arcade, adventure, sports and multiplayer games in your browser. Browse the EraOGames collection—no installation needed.",
   alternates: {
     canonical: "https://eraogames.vercel.app/",
   },
   openGraph: {
-    title: "EraOGames - Free Instant Online Browser Games",
-    description: "Play 5,000+ curated HTML5 & WebGL browser games with zero installation or downloads required.",
+    title: "Free Online Games to Play in Your Browser | EraOGames",
+    description: "Browse free puzzle, action, racing, arcade, adventure, sports and multiplayer games. Play in your browser with no installation needed.",
     url: "https://eraogames.vercel.app/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EraOGames - Play Free Online Games",
-    description: "Play thousands of free online browser games instantly.",
+    title: "Free Online Games to Play in Your Browser | EraOGames",
+    description: "Browse free online games and play in your browser—no installation needed.",
   },
 };
 
@@ -33,36 +33,8 @@ function LobbyLoader() {
 }
 
 export default function HomePage() {
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "EraOGames",
-    "url": "https://eraogames.vercel.app/",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://eraogames.vercel.app/games?search={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "EraOGames",
-    "url": "https://eraogames.vercel.app/",
-    "logo": "https://eraogames.vercel.app/favicon.ico",
-  };
-
   return (
     <div className="w-full max-w-none">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
       <Suspense fallback={<LobbyLoader />}>
         <PremiumLobby games={games} categories={categories} />
       </Suspense>

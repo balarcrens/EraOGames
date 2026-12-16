@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --shadow-color: rgba(99, 102, 241, 0.02);
-  --neon-glow: 0 10px 25px -5px rgba(99, 102, 241, 0.05);
+  --shadow-color: rgba(15, 23, 42, 0.06);
+  --surface-hover-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.16);
 }
 
 .dark {
-  --shadow-color: rgba(0, 0, 0, 0.45);
-  --neon-glow: 0 12px 30px -5px rgba(0, 0, 0, 0.65);
+  --shadow-color: rgba(0, 0, 0, 0.24);
+  --surface-hover-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.5);
 }
 
 @layer base {
@@ -17,21 +17,27 @@
     scroll-behavior: smooth;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply text-slate-900 dark:text-[#e2e8f0] font-sans antialiased transition-colors duration-300;
+    @apply text-slate-900 dark:text-[#e2e8f0] font-sans antialiased;
     background-color: #f8fafc;
-    background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.05) 0%, #f8fafc 80%);
-    background-attachment: fixed;
   }
 
   :root.dark body {
-    background-color: #000000;
-    background-image: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.08) 0%, #000000 90%);
-    background-attachment: fixed;
+    background-color: #080b12;
   }
 
   a, button, select, input[type="range"], input[type="submit"], [role="button"] {
     cursor: pointer !important;
+    touch-action: manipulation;
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -60,33 +66,36 @@
   }
 }
 
-@layer components {
-  /* Ultra-Premium gaming card styling */
-  .sketch-card {
-    @apply bg-white dark:bg-[#0e1320] border border-slate-200/80 dark:border-slate-800 rounded-2xl transition-all duration-300 relative overflow-hidden;
-    box-shadow: 0 10px 30px -15px var(--shadow-color);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .sketch-card::before {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 opacity-0 transition-opacity duration-300 pointer-events-none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .sketch-card {
+    @apply bg-white dark:bg-[#0e1320] border border-slate-200/80 dark:border-slate-800 rounded-2xl relative overflow-hidden;
+    box-shadow: 0 8px 24px -16px var(--shadow-color);
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
   }
 
   .sketch-card:hover {
-    @apply border-indigo-500/50 dark:border-violet-500/50;
-    box-shadow: var(--neon-glow), 0 20px 40px -15px var(--shadow-color);
-    transform: translateY(-5px) scale(1.015);
-  }
-  
-  .sketch-card:hover::before {
-    @apply opacity-100;
+    @apply border-indigo-400 dark:border-indigo-500;
+    box-shadow: var(--surface-hover-shadow);
+    transform: translateY(-3px);
   }
 
   .sketch-card:active {
-    transform: translateY(-1px) scale(0.99);
+    transform: translateY(0);
   }
 
-  /* Premium interactive gaming buttons with custom metallic sheen sweep */
   .sketch-btn {
     position: relative;
     display: inline-flex;
@@ -94,52 +103,27 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem 1.75rem;
-    font-family: "Rajdhani", sans-serif;
-    font-weight: 700;
+    font-family: inherit;
+    font-weight: 600;
     font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: #ffffff !important;
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #d946ef 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #4f46e5 !important;
+    border: 1px solid #4f46e5;
+    border-radius: 0.625rem;
+    box-shadow: none;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
     overflow: hidden;
     cursor: pointer !important;
   }
 
-  .sketch-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.4),
-      transparent
-    );
-    transform: skewX(-25deg);
-    transition: none;
-  }
-
   .sketch-btn:hover {
-    background: linear-gradient(135deg, #4f46e5 0%, #d946ef 50%, #6366f1 100%) !important;
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5), 0 0 15px rgba(139, 92, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px) scale(1.02);
-  }
-
-  .sketch-btn:hover::before {
-    animation: sheen 1.4s infinite;
+    background: #4338ca !important;
+    border-color: #4338ca;
+    transform: translateY(-1px);
   }
 
   .sketch-btn:active {
-    transform: translateY(1px) scale(0.98);
-    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.2);
+    transform: translateY(0);
   }
 
   .sketch-btn-sm {
@@ -147,13 +131,11 @@
     font-size: 0.75rem;
   }
 
-  /* Input fields refined for cyber gaming dashboard style */
   .sketch-input {
     @apply w-full px-4 py-3 bg-white dark:bg-[#0e1320] border border-slate-200 dark:border-slate-800 rounded-xl font-sans text-sm text-slate-800 dark:text-gray-100
-           placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all duration-200;
+           placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-colors duration-200;
   }
 
-  /* Containers mapped to sleek layout */
   .sketch-container,
   .sketch-container-md {
     @apply bg-white dark:bg-[#0e1320] border border-slate-200 dark:border-slate-800 rounded-2xl;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HelpCircle, ChevronDown, Search, Home } from "lucide-react";
+import { HelpCircle, Home } from "lucide-react";
 
 export const metadata = {
   title: "Central Help & FAQ Portal - EraOGames",
@@ -13,9 +13,9 @@ const FAQ_GROUPS = [
   {
     category: "General & Platform Questions",
     faqs: [
-      { q: "What is EraOGames?", a: "EraOGames is a free browser gaming portal dedicated to high-fidelity, instant-play HTML5 and WebGL games. We eliminate downloads, installations, and intrusive ad pop-ups to deliver a clean gaming environment." },
-      { q: "Are all games on EraOGames completely free?", a: "Yes, 100% free with zero subscription fees, hidden charges, or paywalls." },
-      { q: "Do I need to create an account to play?", a: "No account registration is required. You can start playing immediately. Your favorites and game history are stored locally in your browser memory." },
+      { q: "What is EraOGames?", a: "EraOGames is a directory of browser games. Browse by category and open a game from its page; games are hosted by third-party providers." },
+      { q: "Are games free to play?", a: "Games are available to open without a paid EraOGames subscription. The site and game providers may show ads, and some games may offer optional purchases." },
+      { q: "Do I need to create an account to play?", a: "No account registration is required. Favorites and recently played games are stored in this browser." },
     ],
   },
   {
@@ -23,14 +23,14 @@ const FAQ_GROUPS = [
     faqs: [
       { q: "What devices and browsers are supported?", a: "EraOGames is fully responsive and supports Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, and modern mobile browsers across iOS and Android." },
       { q: "Why is a game running slowly or lagging?", a: "Lag is usually caused by outdated browser versions, heavy background downloading tabs, or low device memory. Try clicking the 'Reload Cabinet' button or closing extra tabs." },
-      { q: "How is my game progress saved?", a: "Progress and high scores save automatically in your browser's local cache. Avoid clearing your browser cookies if you wish to retain your high scores." },
+      { q: "How is my game progress saved?", a: "Favorites and recently played games are stored in this browser. Progress inside a game depends on its provider; EraOGames cannot guarantee it will be saved." },
     ],
   },
   {
-    category: "Safety, Privacy & Developer Submission",
+    category: "Safety, Privacy & Contact",
     faqs: [
-      { q: "Is EraOGames safe for kids and families?", a: "Yes. All games are tested for family-safe content and run inside sandboxed browser frames. We do not collect personal identifying information." },
-      { q: "Can game developers submit titles to EraOGames?", a: "Yes! Independent WebGL/HTML5 game developers can submit games for editorial review by contacting submit@eraogames.com." },
+      { q: "Is every game suitable for children?", a: "We cannot guarantee that every third-party game or advertisement is suitable for every age. Check the game and provider information, and supervise younger players." },
+      { q: "Can I report a broken or inappropriate game?", a: "Yes. Send the game title and page URL through the Contact page so we can review the listing." },
     ],
   },
 ];
