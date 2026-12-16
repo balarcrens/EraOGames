@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import GameGrid from "@/components/GameGrid";
+import AdsterraBanner from "@/components/AdsterraBanner";
 import { games, categories } from "@/data/games";
 import { CATEGORY_DETAILS } from "@/data/categoryContentData";
 import {
@@ -156,6 +157,8 @@ export default function CategoryPage({ params }: { params: { name: string } }) {
             </div>
           </div>
         </div>
+
+        <AdsterraBanner size="300x250" className="mb-8" />
 
         {/* Category Filter Chips */}
         <div className="flex flex-wrap gap-2 mb-8">

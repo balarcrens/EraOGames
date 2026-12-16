@@ -6,6 +6,7 @@ import type { Game, GameCategory } from "@/types";
 import HeroSection from "./HeroSection";
 import GameCard from "./GameCard";
 import GameGrid from "./GameGrid";
+import AdsterraBanner from "./AdsterraBanner";
 import { blogPosts } from "@/data/blog";
 import {
   ChevronLeft,
@@ -194,6 +195,8 @@ export default function PremiumLobby({ games, categories }: PremiumLobbyProps) {
             </Link>
           </div>
         </section>
+
+        <AdsterraBanner size="300x250" />
 
         {/* 4. Trending Games Horizontal Shelf */}
         <section className="space-y-4 text-left">

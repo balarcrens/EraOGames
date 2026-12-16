@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AdsterraBanner from "@/components/AdsterraBanner";
 
 export const metadata: Metadata = {
   title: "EraOGames | Free Online Games to Play in Your Browser",
@@ -166,6 +167,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <main id="main-content" className="flex-1 pt-16 md:pt-20">{children}</main>
+        <AdsterraBanner size="responsive" className="my-6" />
         <Footer />
         <Script
           id="adsterra-social-bar"

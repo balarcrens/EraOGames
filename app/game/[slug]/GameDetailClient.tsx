@@ -6,6 +6,7 @@ import Script from "next/script";
 import type { Game, GameCategory } from "@/types";
 import type { GeneratedGameContent } from "@/data/gameContentGenerator";
 import GameGrid from "@/components/GameGrid";
+import AdsterraBanner from "@/components/AdsterraBanner";
 import {
   Home,
   ChevronRight,
@@ -57,7 +58,6 @@ interface GameDetailClientProps {
 export default function GameDetailClient({ game, richContent, related, suggested = [] }: GameDetailClientProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
   // States
   const [activeTab, setActiveTab] = useState<"overview" | "controls" | "strategy" | "specs" | "reviews">("overview");
@@ -182,7 +182,6 @@ export default function GameDetailClient({ game, richContent, related, suggested
 
   const handleReload = () => {
     if (iframeRef.current) {
-      setIsLoading(true);
       iframeRef.current.src = game.embedUrl;
     }
   };
@@ -371,32 +370,6 @@ export default function GameDetailClient({ game, richContent, related, suggested
                     : "relative bg-black overflow-hidden rounded-xl border border-slate-900 w-full aspect-[16/9] min-h-[300px] sm:min-h-[420px] md:min-h-[500px]"
                 }
               >
-                {isLoading && (
-                  <div className="absolute inset-0 z-30 bg-[#080b11] flex flex-col items-center justify-center transition-opacity duration-300">
-                    {game.bannerImage && (
-                      <img
-                        src={game.bannerImage}
-                        alt={game.title}
-                        className="absolute inset-0 w-full h-full object-cover opacity-20 filter blur-md"
-                      />
-                    )}
-                    <div className="relative z-10 flex flex-col items-center gap-4 text-center p-4">
-                      <div className="relative w-14 h-14 flex items-center justify-center">
-                        <div className="absolute inset-0 border-4 border-dashed border-indigo-500 rounded-full animate-spin" />
-                        <Gamepad className="w-7 h-7 text-indigo-500 animate-pulse" />
-                      </div>
-                      <div className="space-y-1">
-                        <h3 className="text-base font-display font-bold text-slate-200 tracking-wide uppercase">
-                          Loading {game.title}…
-                        </h3>
-                        <p className="text-xs text-slate-400 font-mono">
-                          LOADING GAME CONTENT
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
             {isFullscreen && (
               <button
                 onClick={handleFullscreen}
@@ -412,7 +385,6 @@ export default function GameDetailClient({ game, richContent, related, suggested
               src={game.embedUrl}
               className="absolute inset-0 w-full h-full bg-[#080b11] border-none"
               allowFullScreen
-              onLoad={() => setIsLoading(false)}
               allow="autoplay; fullscreen; pointer-lock; gamepad"
               title={game.title}
             />
@@ -447,6 +419,8 @@ export default function GameDetailClient({ game, richContent, related, suggested
           strategy="lazyOnload"
         />
       </aside>
+
+      <AdsterraBanner size="300x250" className="mb-8" />
 
       {/* Quick Specs Cards Grid */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">

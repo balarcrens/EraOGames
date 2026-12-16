@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
 import { Home, ChevronRight, Clock, User, BookOpen, ArrowLeft } from "lucide-react";
+import AdsterraBanner from "@/components/AdsterraBanner";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -70,7 +71,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <article className="animate-fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 font-sans">
+      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-8 font-sans sm:px-6 md:py-12 lg:px-8 xl:grid-cols-[minmax(0,1fr)_160px]">
+      <article className="animate-fade-in min-w-0">
         <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-8 font-semibold">
           <Link href="/" className="flex items-center gap-1 hover:text-indigo-600 transition-colors">
             <Home className="w-3.5 h-3.5" />
@@ -151,6 +153,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
 
+        <AdsterraBanner size="300x250" className="mt-8" />
+
         <div className="mt-8 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
             <span
@@ -189,6 +193,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </section>
         )}
       </article>
+      <div className="sticky top-24 hidden h-fit xl:block">
+        <AdsterraBanner size="160x300" />
+      </div>
+      </div>
     </>
   );
 }
