@@ -66,6 +66,104 @@
   }
 }
 
+.site-content-with-ads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-ad-rail {
+  display: none;
+}
+
+.adsterra-ad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1rem;
+}
+
+.adsterra-ad-grid:not(.adsterra-ad-grid-show-all) .adsterra-ad-grid-item:nth-child(n + 2) {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .adsterra-ad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adsterra-ad-grid:not(.adsterra-ad-grid-show-all) .adsterra-ad-grid-item:nth-child(n + 2) {
+    display: block;
+  }
+
+  .adsterra-ad-grid:not(.adsterra-ad-grid-show-all) .adsterra-ad-grid-item:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .adsterra-ad-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .adsterra-ad-grid:not(.adsterra-ad-grid-show-all) .adsterra-ad-grid-item:nth-child(n + 3) {
+    display: block;
+  }
+
+  .adsterra-ad-grid:not(.adsterra-ad-grid-show-all) .adsterra-ad-grid-item:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+.blog-post-ad-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 720px) {
+  .blog-post-ad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .site-content-with-ads {
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
+    column-gap: 1rem;
+  }
+
+  .site-ad-rail {
+    display: flex;
+    justify-content: center;
+  }
+
+  .site-ad-rail-sticky {
+    position: sticky;
+    top: 6rem;
+    height: fit-content;
+  }
+
+  .blog-post-ad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1920px) {
+  .adsterra-ad-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .adsterra-ad-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .adsterra-ad-grid-3.blog-post-ad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adsterra-ad-grid-item:nth-child(n + 4) {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

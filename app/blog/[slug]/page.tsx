@@ -3,6 +3,7 @@ import Link from "next/link";
 import { blogPosts } from "@/data/blog";
 import { Home, ChevronRight, Clock, User, BookOpen, ArrowLeft } from "lucide-react";
 import AdsterraBanner from "@/components/AdsterraBanner";
+import AdsterraAdRow from "@/components/AdsterraAdRow";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -153,7 +154,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
 
-        <AdsterraBanner size="300x250" className="mt-8" />
+        <AdsterraAdRow
+          count={3}
+          showAll
+          className="blog-post-ad-grid mt-8"
+        />
 
         <div className="mt-8 flex flex-wrap gap-2">
           {post.tags.map((tag) => (

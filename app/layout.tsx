@@ -166,7 +166,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <main id="main-content" className="flex-1 pt-16 md:pt-20">{children}</main>
+        <div className="site-content-with-ads flex-1">
+          <aside className="site-ad-rail" aria-label="Advertisement">
+            <div className="site-ad-rail-sticky">
+              <AdsterraBanner size="160x600" />
+            </div>
+          </aside>
+          <main id="main-content" className="min-w-0 pt-16 md:pt-20">{children}</main>
+          <aside className="site-ad-rail" aria-label="Advertisement">
+            <div className="site-ad-rail-sticky">
+              <AdsterraBanner size="160x600" />
+            </div>
+          </aside>
+        </div>
         <AdsterraBanner size="responsive" className="my-6" />
         <Footer />
         <Script
