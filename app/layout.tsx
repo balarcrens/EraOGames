@@ -188,6 +188,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="lazyOnload"
         />
         <Script
+          id="adsterra-popunder"
+          src="https://abscloud.org/1/6ff77b1bc334d70d3abe793b302c5fe6"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
+        <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2183588307448884"
           crossOrigin="anonymous"

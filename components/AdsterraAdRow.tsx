@@ -2,7 +2,7 @@ import AdsterraBanner from "./AdsterraBanner";
 
 export default function AdsterraAdRow({
   count = 4,
-  showAll = false,
+  showAll = true,
   className = "",
 }: {
   count?: 3 | 4;

@@ -5,7 +5,7 @@ export const metadata = {
   title: "Disclaimer | EraOGames",
   description: "Information about third-party games, advertising, sponsored links, and external websites on EraOGames.",
   alternates: {
-    canonical: "/disclaimer/",
+    canonical: "/disclaimer",
   },
 };
 

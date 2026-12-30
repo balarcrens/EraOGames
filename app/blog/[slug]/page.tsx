@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: `${post.title} - EraOGames Blog`,
     description: post.excerpt,
     alternates: {
-      canonical: `/blog/${post.slug}/`,
+      canonical: `/blog/${post.slug}`,
     },
     openGraph: {
       title: `${post.title} - EraOGames Blog`,
@@ -58,7 +58,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eraogames.vercel.app/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://eraogames.vercel.app/blog/" },
-      { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://eraogames.vercel.app/blog/${post.slug}/` },
+      { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://eraogames.vercel.app/blog/${post.slug}` },
     ],
   };
 
@@ -155,7 +155,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
 
         <AdsterraAdRow
-          count={3}
+          count={4}
           showAll
           className="blog-post-ad-grid mt-8"
         />

@@ -2,7 +2,7 @@
 const nextConfig = {
   output: "export",
   images: { unoptimized: true },
-  trailingSlash: true,
+  trailingSlash: false,
 };
 
 module.exports = nextConfig;

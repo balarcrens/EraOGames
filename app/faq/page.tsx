@@ -5,7 +5,7 @@ export const metadata = {
   title: "Central Help & FAQ Portal - EraOGames",
   description: "Find answers to general, technical, safety, and game submission questions about EraOGames.",
   alternates: {
-    canonical: "/faq/",
+    canonical: "/faq",
   },
 };
 

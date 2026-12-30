@@ -8,7 +8,7 @@ export const metadata = {
   title: "EraOGames Blog - Gaming Guides, Tips, and Industry Insights",
   description: "Read practical guides about free browser games, game categories, troubleshooting, and online play from EraOGames.",
   alternates: {
-    canonical: "/blog/",
+    canonical: "/blog",
   },
 };
 
@@ -36,7 +36,7 @@ export default function BlogIndexPage() {
         </p>
       </div>
 
-      <AdsterraAdRow count={3} showAll />
+      <AdsterraAdRow count={4} showAll />
 
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_160px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">

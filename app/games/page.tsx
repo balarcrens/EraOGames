@@ -7,7 +7,7 @@ export const metadata = {
   title: "Browse Free Online Games | EraOGames",
   description: "Search and browse free online games across action, puzzle, racing, arcade, adventure, sports, and multiplayer categories.",
   alternates: {
-    canonical: "/games/",
+    canonical: "/games",
   },
 };
 

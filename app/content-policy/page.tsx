@@ -5,7 +5,7 @@ export const metadata = {
   title: "Content & Safety Policy - EraOGames",
   description: "Learn how to report concerns about third-party games and advertising on EraOGames.",
   alternates: {
-    canonical: "/content-policy/",
+    canonical: "/content-policy",
   },
 };
 

@@ -5,7 +5,7 @@ export const metadata = {
   title: "Cookie Policy | EraOGames",
   description: "Learn how EraOGames uses browser storage and how third-party games, analytics, and advertising may use cookies.",
   alternates: {
-    canonical: "/cookies/",
+    canonical: "/cookies",
   },
 };
 

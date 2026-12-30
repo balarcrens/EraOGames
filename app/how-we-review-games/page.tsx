@@ -5,7 +5,7 @@ export const metadata = {
   title: "How Game Listings Work | EraOGames",
   description: "Learn what information appears on EraOGames game pages and what to know about third-party games, ratings, controls, and availability.",
   alternates: {
-    canonical: "/how-we-review-games/",
+    canonical: "/how-we-review-games",
   },
 };
 

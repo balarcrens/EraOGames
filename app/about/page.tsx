@@ -5,7 +5,7 @@ export const metadata = {
   title: "About EraOGames | Free Online Browser Games",
   description: "Learn how EraOGames helps players browse free online games and open third-party games in their browser.",
   alternates: {
-    canonical: "/about/",
+    canonical: "/about",
   },
 };
 

@@ -5,7 +5,7 @@ export const metadata = {
   title: "Editorial Policy | EraOGames",
   description: "Learn how EraOGames presents third-party game listings, handles corrections, and distinguishes advertising from game information.",
   alternates: {
-    canonical: "/editorial-policy/",
+    canonical: "/editorial-policy",
   },
 };
 

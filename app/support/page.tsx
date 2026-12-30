@@ -5,7 +5,7 @@ export const metadata = {
   title: "Support Portal & Help Center - EraOGames",
   description: "Get troubleshooting tips for browser games hosted by third parties or contact EraOGames.",
   alternates: {
-    canonical: "/support/",
+    canonical: "/support",
   },
 };
 

@@ -2,11 +2,10 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import Script from "next/script";
 import type { Game, GameCategory } from "@/types";
 import type { GeneratedGameContent } from "@/data/gameContentGenerator";
 import GameGrid from "@/components/GameGrid";
-import AdsterraBanner from "@/components/AdsterraBanner";
+import AdsterraAdRow from "@/components/AdsterraAdRow";
 import {
   Home,
   ChevronRight,
@@ -412,15 +411,9 @@ export default function GameDetailClient({ game, richContent, related, suggested
         >
           Visit sponsor
         </a>
-        <Script
-          id="adsterra-popunder-native"
-          src="https://abscloud.org/1/6ff77b1bc334d70d3abe793b302c5fe6"
-          data-cfasync="false"
-          strategy="lazyOnload"
-        />
       </aside>
 
-      <AdsterraBanner size="300x250" className="mb-8" />
+      <AdsterraAdRow className="mb-8" />
 
       {/* Quick Specs Cards Grid */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">

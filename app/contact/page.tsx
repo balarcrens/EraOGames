@@ -4,7 +4,7 @@ export const metadata = {
   title: "Contact EraOGames",
   description: "Contact EraOGames with game suggestions, bug reports, or general feedback.",
   alternates: {
-    canonical: "/contact/",
+    canonical: "/contact",
   },
 };
 

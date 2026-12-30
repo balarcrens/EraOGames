@@ -19,7 +19,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: `${game.title} - Play Free Online Game | EraOGames`,
     description: metaDesc.slice(0, 160),
     alternates: {
-      canonical: `/game/${game.slug}/`,
+      canonical: `/game/${game.slug}`,
     },
     openGraph: {
       title: `${game.title} - Free Online Browser Game | EraOGames`,
@@ -53,7 +53,7 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
     "description": richContent.overview[0],
     "image": game.thumbnail,
     "genre": game.category,
-    "url": `https://eraogames.vercel.app/game/${game.slug}/`,
+    "url": `https://eraogames.vercel.app/game/${game.slug}`,
   };
 
   // FAQ Schema
@@ -91,13 +91,13 @@ export default function GameDetailPage({ params }: { params: { slug: string } })
         "@type": "ListItem",
         "position": 3,
         "name": game.category,
-        "item": `https://eraogames.vercel.app/category/${game.category.toLowerCase()}/`,
+        "item": `https://eraogames.vercel.app/category/${game.category.toLowerCase()}`,
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": game.title,
-        "item": `https://eraogames.vercel.app/game/${game.slug}/`,
+        "item": `https://eraogames.vercel.app/game/${game.slug}`,
       },
     ],
   };

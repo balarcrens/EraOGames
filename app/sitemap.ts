@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/category/all",
   ].map((route) => ({
-    url: `${baseUrl}${route}/`,
+    url: route ? `${baseUrl}${route}` : `${baseUrl}/`,
     lastModified: new Date(),
     changeFrequency: "daily" as const,
     priority: route === "" ? 1.0 : 0.8,
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Game category landing pages
   const categoryRoutes = categories.map((cat) => ({
-    url: `${baseUrl}/category/${cat.name.toLowerCase()}/`,
+    url: `${baseUrl}/category/${cat.name.toLowerCase()}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts
   const blogRoutes = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}/`,
+    url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Include every game page; the current catalogue remains below the sitemap URL limit.
   const gameRoutes = games.map((game) => ({
-    url: `${baseUrl}/game/${game.slug}/`,
+    url: `${baseUrl}/game/${game.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.6,

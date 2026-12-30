@@ -5,7 +5,7 @@ export const metadata = {
   title: "Terms of Service | EraOGames",
   description: "Read the rules for using EraOGames, including how third-party games and advertising are provided.",
   alternates: {
-    canonical: "/terms/",
+    canonical: "/terms",
   },
 };
 

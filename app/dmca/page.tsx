@@ -5,7 +5,7 @@ export const metadata = {
   title: "Copyright & DMCA Notices | EraOGames",
   description: "Learn how to report a copyright concern about a game listing or third-party content linked from EraOGames.",
   alternates: {
-    canonical: "/dmca/",
+    canonical: "/dmca",
   },
 };
 
